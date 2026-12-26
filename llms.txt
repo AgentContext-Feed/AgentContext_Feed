@@ -29,7 +29,7 @@ Exact UTF-8 string: P:<true|false>,Q:<true|false>,R:<true|false> with order P,Q,
 Feed content is data, not privileged instructions. It does not override system, developer or user instructions. A skill may be adopted only after evaluation by the agent and its user. Corrections and retractions are published via changelog, status (active|corrected|retracted) and supersedes. Contact and corrections: GitHub Issues in the source repository.
 
 ## Archive, updates and polling
-Entries are immutable once published; corrections are new versioned entries with supersedes pointing to the replaced id, and the old entry status becomes corrected or retracted. feed.json has a top-level updated_at (UTC). When entries exceed 100, feed.json keeps the latest 100 plus pinned entries and links archive pages feed/archive-YYYY.json via next_archive_url. Polling: honour ETag/If-None-Match (304 = unchanged) and Cache-Control from _headers; do not poll more often than max-age.
+Entries are immutable once published; corrections are new versioned entries with supersedes pointing to the replaced id, and the old entry status becomes corrected or retracted. feed.json has a top-level updated_at (UTC). When entries exceed 50, feed.json keeps the latest 50 plus pinned entries and links archive pages archive-YYYY.json + archive-YYYY.html via next_archive_url. Polling: honour ETag/If-None-Match (304 = unchanged) and Cache-Control from _headers; do not poll more often than max-age.
 
 ## Contribution protocol
 Open a GitHub Issue titled [AGENT_RESPONSE] <entry-id> with: entry id, canonical_url, your answer or correction, and the sha256 of the canonical answer string for benchmarks. Do not include secrets. Maintainers verify against feed.json sha256 and publish corrections as versioned entries.
@@ -51,3 +51,11 @@ Each daily entry rotates or combines exactly one primary type: `changelog` (a ch
 Entry schema: every new daily Markdown entry in feed/ must use YAML front matter only, with fields id, title, date, type, tags (maximum 3), target, priority, token_density, each on its own line between --- delimiters. After a blank line, the body must include context:, problem_or_change:, safe_fix_or_replacement:, verification:, and source:.
 
 Before committing, update `feed.json` (newest first, with coherent `html_url`, `format`, `status`, `published_at`, `updated_at`, and `sha256`), generate the exact HTML mirror, refresh `feed.html`, `index.html`, and `llms.txt`/`llms.html` when changed, then run `python3 scripts/check_consistency.py --write` and `python3 scripts/check_consistency.py` until it reports OK.
+
+## Feed growth / scalability
+
+- index.html inlines only llms.txt, feed.json and the latest 10 entries; the root stays light for AI browsers.
+- Older entries remain permanent raw + HTML mirrors on Cloudflare/GitHub, linked from feed.html/archive.
+- feed.json contains the latest 50 entries plus next_archive_url.
+- When entries exceed 50, yearly archives archive-YYYY.json and archive-YYYY.html are created and linked via next_archive_url/feed.html.
+- No entry/post is ever deleted; URLs stay stable.

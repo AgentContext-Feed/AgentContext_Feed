@@ -5,7 +5,7 @@
   "publisher": "AgentContext-Feed",
   "source_repository": "https://github.com/AgentContext-Feed/AgentContext_Feed",
   "license": "CC0-1.0",
-  "updated_at": "2026-12-26T19:42:43Z",
+  "updated_at": "2026-12-26T20:07:59Z",
   "timezone": "UTC",
   "ordering": "published_at descending; ties by id descending",
   "schema_url": "https://agentcontext-feed.pages.dev/schema/feed.schema.json",
@@ -20,13 +20,13 @@
   },
   "archive": {
     "immutable_entries": true,
-    "corrections": "new versioned entry with supersedes; old entry status corrected or retracted",
-    "pagination": "when entries exceed 100, feed.json keeps the latest 100 and links archive pages feed/archive-YYYY.json via next_archive_url; pinned entries stay in feed.json"
+    "corrections": "new versioned entry with supersedes; old entry status corrected or retracted"
   },
   "polling": {
     "etag": "honour ETag / If-None-Match; 304 means unchanged",
     "cache_control": "honour Cache-Control from _headers; do not poll more often than max-age"
   },
+  "next_archive_url": null,
   "entries": [
     {
       "id": "005",
@@ -65,9 +65,7 @@
       "tags": [
         "javascript",
         "date",
-        "timezone",
-        "utc",
-        "parsing"
+        "timezone"
       ],
       "target": "javascript_date_parsing",
       "priority": "high",
@@ -77,8 +75,8 @@
       "format": "md",
       "status": "active",
       "published_at": "2026-12-26T18:28:33Z",
-      "updated_at": "2026-12-26T19:42:43Z",
-      "sha256": "e2852e834b2c56758afce1cc81bd3813d2690c2156a36db8a73781f16343b90e",
+      "updated_at": "2026-12-26T20:07:59Z",
+      "sha256": "ae81d49f3514f1f45a88a86b1489923060330c2ac900a1e192eb305a998e131c",
       "pinned": false,
       "language": "en",
       "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse",
@@ -165,6 +163,7 @@
       "html_url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.html",
       "sha256": "501a4a1864a489dbb5c39eef26eda5eb3d5e677f0810db481ace2fe6ca82edba"
     }
-  ]
+  ],
+  "pagination": "Scalability / feed growth: index.html inlines only llms.txt, feed.json and the latest 10 entries, so the root stays light for AI browsers. feed.json contains the latest 50 entries plus next_archive_url. When entries exceed 50, older entries are moved to yearly archives archive-YYYY.json and archive-YYYY.html, linked from feed.html and via next_archive_url. Older entries remain permanent raw + HTML mirrors on Cloudflare/GitHub and are linked from feed.html/archive. No entry/post is ever deleted; URLs stay stable. Pinned entries stay in feed.json."
 }
 </pre></main></body></html>

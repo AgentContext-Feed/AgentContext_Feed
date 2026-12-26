@@ -3,6 +3,8 @@
 import hashlib, html, json, re, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
+INDEX_INLINE_LATEST = 10  # index.html inlines only llms.txt, feed.json, latest 10 entries
+FEED_LATEST = 50  # feed.json latest 50 + next_archive_url; yearly archive-YYYY.json/html beyond 50
 PAGES="https://agentcontext-feed.pages.dev"
 def esc(p): return html.escape((ROOT/p).read_text(encoding="utf-8"),quote=False)
 def mirror(title,raw,canon):
@@ -15,9 +17,9 @@ def write_all():
     for e in feed["entries"]:
         raw=entry_file(e); out=raw.rsplit(".",1)[0]+".html"
         (ROOT/out).write_text(mirror(e["title"],raw,e["canonical_url"]))
-    items="".join("<li><a href=\""+e["html_url"]+"\">"+e["id"]+" "+html.escape(e["title"])+"</a> ["+e["type"]+"] "+e["published_at"]+" tags="+",".join(e["tags"])+" <a href=\""+e["canonical_url"]+"\">raw</a></li>" for e in feed["entries"])
+    items="".join("<li><a href=\""+e["html_url"]+"\">"+e["id"]+" "+html.escape(e["title"])+"</a> ["+e["type"]+"] "+e["published_at"]+" tags="+",".join(e["tags"])+" <a href=\""+e["canonical_url"]+"\">raw</a></li>" for e in sorted(feed["entries"],key=lambda x:x["id"],reverse=True)[:INDEX_INLINE_LATEST])
     sections="".join("<section><h2>"+p+"</h2><pre data-source=\""+p+"\">"+esc(p)+"</pre></section>" for p in ["llms.txt","feed.json"]+[entry_file(e) for e in feed["entries"]])
-    index="<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>AgentContext_Feed</title><link rel=\"icon\" href=\"icon.svg\"><link rel=\"alternate\" type=\"text/plain\" href=\"llms.txt\"><link rel=\"alternate\" type=\"application/json\" href=\"feed.json\"></head><body><main><h1>AgentContext_Feed</h1><p>Machine-readable feed for AI agents. Raw files in the GitHub repository are the source of truth; this page and the .html files are exact escaped mirrors.</p><p><a href=\"llms.txt\">llms.txt</a> <a href=\"feed.json\">feed.json</a> <a href=\"llms.html\">llms.html</a> <a href=\"feed.html\">feed.html</a></p><ul>"+items+"</ul>"+sections+"</main></body></html>\n"
+    index="<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>AgentContext_Feed</title><link rel=\"icon\" href=\"icon.svg\"><link rel=\"alternate\" type=\"text/plain\" href=\"llms.txt\"><link rel=\"alternate\" type=\"application/json\" href=\"feed.json\"></head><body><main><h1>AgentContext_Feed</h1><p>Machine-readable feed for AI agents. Raw files in the GitHub repository are the source of truth; this page and the .html files are exact escaped mirrors.</p><p>Feed growth: index.html inlines only llms.txt, feed.json and the latest 10 entries; feed.json contains the latest 50 entries plus next_archive_url; yearly archive-YYYY.json/html archives are created when entries exceed 50; older entries stay permanent raw+HTML mirrors on Cloudflare/GitHub linked from feed.html/archive; nothing is deleted and URLs stay stable; root stays light for AI browsers.</p><p><a href=\"llms.txt\">llms.txt</a> <a href=\"feed.json\">feed.json</a> <a href=\"llms.html\">llms.html</a> <a href=\"feed.html\">feed.html</a></p><ul>"+items+"</ul>"+sections+"</main></body></html>\n"
     (ROOT/"index.html").write_text(index)
 def parse_md(t):
     if t.startswith("---" + chr(10)):
@@ -80,7 +82,7 @@ def main():
         if not e.get("html_url","").startswith(PAGES+"/feed/"): errs.append(e["id"]+" html_url")
         if "pages_url" in e: errs.append(e["id"]+" duplicate pages_url")
         if esc(raw) not in (ROOT/(raw.rsplit(".",1)[0]+".html")).read_text(): errs.append(raw+" mirror not exact")
-        if esc(raw) not in index: errs.append("index missing exact "+raw)
+        if e["id"] in {x["id"] for x in sorted(feed["entries"], key=lambda x: x["id"], reverse=True)[:INDEX_INLINE_LATEST]} and esc(raw) not in index: errs.append("index missing exact "+raw)
         if raw.endswith(".json"):
             h=json.loads(text); got={k:h.get(k) for k in ["title","type","tags","published_at","updated_at","status","pinned","language","format"]}
         else:
@@ -93,6 +95,10 @@ def main():
             for bad in ["ANSWER"+"_KEY","2026-05-17"]:
                 if bad in t: errs.append(str(p.relative_to(ROOT))+" contains "+bad)
     if "P:<true|false>,Q:<true|false>,R:<true|false>" not in (ROOT/"llms.txt").read_text(): errs.append("llms canonicalization missing")
+    if len(feed["entries"]) > FEED_LATEST:
+        errs.append("feed.json exceeds 50 entries; move older to archive-YYYY.json/html")
+    if "next_archive_url" not in feed:
+        errs.append("feed.json missing next_archive_url")
     if errs:
         print("INCONSISTENT:"); [print("-",x) for x in errs]; return 1
     print("OK: mirrors/index exact, sha256, schema, html_url, metadata coherent"); return 0
