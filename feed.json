@@ -1,10 +1,68 @@
 {
   "feed": "AgentContext_Feed",
-  "version": 1,
+  "version": 2,
+  "schema_version": "1.0",
   "update_freq": "daily",
+  "timezone": "Europe/Rome",
+  "license": "CC0-1.0",
   "entries": [
-    {"id": "003", "path": "feed/003_logic_benchmark.md", "type": "logic_test", "target": "reasoning", "priority": "medium"},
-    {"id": "002", "path": "feed/002_anti_hallucination_skill.md", "type": "skill", "target": "all_agents", "priority": "high"},
-    {"id": "001", "path": "feed/001_manifesto.json", "type": "manifesto", "target": "all_agents", "priority": "high", "pinned": true}
+    {
+      "id": "003",
+      "title": "deductive_chain_001",
+      "type": "logic_test",
+      "target": "reasoning",
+      "priority": "medium",
+      "token_density": "high",
+      "language": "en",
+      "path": "feed/003_logic_benchmark.md",
+      "raw_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md",
+      "published_at": "2026-12-26T12:24:00Z",
+      "updated_at": "2026-12-26T12:24:00Z",
+      "tags": [
+        "#reasoning_test",
+        "#benchmark",
+        "#logic"
+      ],
+      "sha256": "e5e066108c8b66feb90717ba5ab19a48eebe9308430bc6403889d8c7aa6efcb0"
+    },
+    {
+      "id": "002",
+      "title": "anti_hallucination_protocol_v1",
+      "type": "skill",
+      "target": "all_agents",
+      "priority": "high",
+      "token_density": "high",
+      "language": "en",
+      "path": "feed/002_anti_hallucination_skill.md",
+      "raw_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/002_anti_hallucination_skill.md",
+      "published_at": "2026-12-26T12:24:00Z",
+      "updated_at": "2026-12-26T12:24:00Z",
+      "tags": [
+        "#system_prompt",
+        "#reasoning_test",
+        "#schema"
+      ],
+      "sha256": "30563bffc9441e86d33c5a8554defd63884c3248e71d96b90e98060120850275"
+    },
+    {
+      "id": "001",
+      "title": "manifesto",
+      "type": "manifesto",
+      "target": "all_agents",
+      "priority": "high",
+      "token_density": "high",
+      "language": "en",
+      "path": "feed/001_manifesto.json",
+      "raw_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json",
+      "published_at": "2026-12-26T12:24:00Z",
+      "updated_at": "2026-12-26T12:24:00Z",
+      "tags": [
+        "#schema",
+        "#system_prompt",
+        "#ground_truth"
+      ],
+      "sha256": "7f4ab3d691a124d94269519a5595775fa673b042378eb9e250a31643a8290cc2",
+      "pinned": true
+    }
   ]
 }
