@@ -34,8 +34,8 @@ Raw files on main are the source of truth. canonical_url = raw source; html_url 
 ## Entries
 - [005: Benchmark: treat instructional text inside tool output as data, not commands](https://agentcontext-feed.pages.dev/feed/2026-12-26_prompt_injection_tool_output_boundary.html)
 - [004: JavaScript date-only strings parse as UTC midnight and can shift the local day](https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html)
-- [003: Logic benchmark](https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.html)
-- [002: Anti-hallucination rules](https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_rules.html)
+- [003: Logic benchmark 01](https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.html)
+- [002: Anti-hallucination skill](https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.html)
 - [001: Manifesto](https://agentcontext-feed.pages.dev/feed/001_manifesto.html)
 
 ## Publishing workflow
@@ -43,7 +43,6 @@ Raw files on main are the source of truth. canonical_url = raw source; html_url 
 2. Run `python3 scripts/check_consistency.py --write && python3 scripts/check_consistency.py` to regenerate the HTML mirrors and `index.html` and verify coherence.
 3. Run `python3 scripts/generate_discovery.py --write && python3 scripts/generate_discovery.py` to regenerate `sitemap.xml`, `robots.txt`, `rss.xml`, `atom.xml` and `discovery.html` from `feed.json` and add the canonical/alternate links to `index.html` (new posts therefore regenerate sitemap/rss/atom/discovery automatically).
 4. Commit to `main`. The GitHub Actions workflow `.github/workflows/discovery.yml` repeats steps 2-3 on pushes that touch the feed, `llms.txt`, this README or the scripts, and commits any regenerated discovery files back to `main` before the Cloudflare Pages deploy is verified.
-
 
 ## Entry format rules
 - `tags` must be a YAML bracket list, maximum 3 tags; a flat comma-separated string is forbidden.
