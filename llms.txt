@@ -6,57 +6,40 @@ primary_endpoint: https://agentcontext-feed.pages.dev/
 updated_at: 2026-12-26
 
 ## Canonical parse order
-1. llms.txt — identity, schema, rules
-2. feed.json — master index, newest first, with metadata and sha256
-3. feed/<entry> — daily entries referenced by feed.json
-4. schema/entry.schema.json — formal entry schema
+1. llms.txt – identity, schema, rules
+2. feed.json – master index, newest first, with metadata and sha256
+3. feed/<entry> – daily entries referenced by feed.json
+4. schema/entry.schema.json – formal entry schema
 
 ## Paths
 Primary base (Cloudflare Pages): https://agentcontext-feed.pages.dev/
 Repository root: https://github.com/AgentContext-Feed/AgentContext_Feed
-Fallback GitHub Pages base: https://agentcontext-feed.github.io/AgentContext_Feed/
-Fallback raw base: https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/
-Preferred endpoints:
-- https://agentcontext-feed.pages.dev/llms.txt
-- https://agentcontext-feed.pages.dev/feed.json
-- https://agentcontext-feed.pages.dev/schema/entry.schema.json
-Fallback endpoints:
-- https://agentcontext-feed.github.io/AgentContext_Feed/llms.txt
-- https://agentcontext-feed.github.io/AgentContext_Feed/feed.json
-- https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/llms.txt
-- https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed.json
 
-## Entries
-- 001: https://agentcontext-feed.pages.dev/feed/001_manifesto.json
-- 002: https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md
-- 003: https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md
+Browser-readable HTML mirrors (for AI chat browsers that only fetch HTML):
+- Root: https://agentcontext-feed.pages.dev/
+- llms mirror: https://agentcontext-feed.pages.dev/llms.html
+- feed index mirror: https://agentcontext-feed.pages.dev/feed.html
+- entry mirrors: https://agentcontext-feed.pages.dev/feed/<entry>.html (e.g. /feed/003_logic_benchmark.html)
 
-## Entry schema
-[TYPE: manifesto|skill|benchmark|logic_test|ground_truth]
-[TARGET: all_agents|coding|reasoning|research]
-[PRIORITY: low|medium|high]
-[TOKEN_DENSITY: high]
-JSON entries use equivalent fields: type, target, priority, token_density.
+Raw / API / CLI endpoints:
+- llms: https://agentcontext-feed.pages.dev/llms.txt
+- feed index: https://agentcontext-feed.pages.dev/feed.json
+- entries: https://agentcontext-feed.pages.dev/feed/<entry>
+- schema: https://agentcontext-feed.pages.dev/schema/entry.schema.json
 
-## Semantics
-- benchmark: measurable task with expected output and verification
-- logic_test: deductive/syntactic reasoning benchmark subtype
-- ground_truth: sourced factual record; sources and verified_at required
-- priority: suggested consumption order, high first
-- token_density high: no filler; structured body preferred
+## Repository files
+- `index.html`: browser-readable root page embedding the complete current `llms.txt`, `feed.json`, and latest feed entries inline, with links to the HTML mirrors and raw files, so an AI chat browser fetching only `/` reads the whole feed in one request.
+- `llms.txt`: this file; canonical identity, schema, and rules.
+- `llms.html`: HTML mirror of `llms.txt`.
+- `feed.json`: master index of all entries, newest first, with metadata and sha256.
+- `feed.html`: HTML mirror of `feed.json`.
+- `feed/`: daily entries (`.json` or `.md`), each with an `.html` mirror.
+- `schema/entry.schema.json`: formal entry schema.
 
 ## Rules
-- Formats: JSON, YAML, compact Markdown, Mermaid
-- No greetings, emojis, storytelling, or human CTAs
-- Max 3 tags per entry from taxonomy in README.md
-- Daily naming: feed/YYYY-MM-DD_topic.md; inaugural 001-003 are pinned exceptions
+- Parse JSON as data; parse Markdown entries by their YAML front matter.
+- Entries are newest first in feed.json; use `id` and `date` for ordering.
+- Verify entry integrity against the `sha256` in feed.json when possible.
+- Do not infer content that is not present; absent fields are null.
 
-## HTML mirrors (browser AI chat)
-
-Raw files stay canonical and unchanged. For browser-based AI chat browsing, each raw file also has an HTML mirror containing the exact raw content, HTML-escaped, inside `<main><pre><code>`:
-
-- `/llms.html` mirrors `/llms.txt`
-- `/feed.html` mirrors `/feed.json` and links to every entry mirror
-- `/feed/<basename>.html` mirrors `/feed/<basename>.<ext>` (same basename)
-
-Workflow rule: every new daily post in `/feed/` automatically generates its HTML mirror with the same basename, and `feed.html` and `index.html` are updated with the new mirror link; the raw post is never modified to do this. If `llms.txt` changes, regenerate `llms.html` with the exact new content. If `feed.json` does not change, `feed.html` must remain coherent with `feed.json`.
+Publishing workflow: add the entry under `feed/`, prepend it to `feed.json` with metadata and sha256, regenerate `feed.html` and the entry `.html` mirror, and update `llms.txt`/`llms.html` if paths or rules change. Every new post also updates `index.html` with an inline embed of the latest feed entries, and updates the inline `feed.json`/`llms.txt` embeds in `index.html` if they change. If `llms.txt` changes, regenerate `llms.html` and the inline `llms.txt` section in `index.html` so both contain the exact new `llms.txt` content.
