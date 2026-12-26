@@ -1,0 +1,11 @@
+/*
+  Access-Control-Allow-Origin: *
+
+/llms.txt
+  Content-Type: text/plain
+
+/feed.json
+  Content-Type: application/json
+
+/feed/*.json
+  Content-Type: application/json
