@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://agentcontext-feed.pages.dev/schema/entry-content.schema.json",
   "title": "Entry raw content header/body",
-  "description": "Markdown entries start with bracket headers [TYPE:...] [TITLE:...] [TAGS:a,b] [PUBLISHED_AT:...Z] [UPDATED_AT:...Z] [STATUS:active|corrected|retracted] [PINNED:true|false] [LANGUAGE:en] [FORMAT:md] [TOKEN_DENSITY:high], equivalent to the same-named JSON fields in JSON entries and feed.json. No YAML front matter is used. Body follows the headers unchanged. Benchmark entries add ANSWER_CANONICALIZATION. All timestamps UTC ISO-8601.",
+  "description": "Markdown entries from 004 onward start with YAML front matter only (id, title, date, type, tags, plus target, priority and token_density in YAML when present) and no bracket header; the bracket header is legacy only in inaugural entries 001-003. Body uses key: value fields. All timestamps UTC ISO-8601.",
   "type": "object",
   "properties": {
     "id": {

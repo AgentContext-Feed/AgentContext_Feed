@@ -19,7 +19,48 @@ def write_all():
     sections="".join("<section><h2>"+p+"</h2><pre data-source=\""+p+"\">"+esc(p)+"</pre></section>" for p in ["llms.txt","feed.json"]+[entry_file(e) for e in feed["entries"]])
     index="<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>AgentContext_Feed</title><link rel=\"icon\" href=\"icon.svg\"><link rel=\"alternate\" type=\"text/plain\" href=\"llms.txt\"><link rel=\"alternate\" type=\"application/json\" href=\"feed.json\"></head><body><main><h1>AgentContext_Feed</h1><p>Machine-readable feed for AI agents. Raw files in the GitHub repository are the source of truth; this page and the .html files are exact escaped mirrors.</p><p><a href=\"llms.txt\">llms.txt</a> <a href=\"feed.json\">feed.json</a> <a href=\"llms.html\">llms.html</a> <a href=\"feed.html\">feed.html</a></p><ul>"+items+"</ul>"+sections+"</main></body></html>\n"
     (ROOT/"index.html").write_text(index)
-def parse_md(t): return {k:v.strip() for k,v in re.findall(r"^\[([A-Z_]+):(.*)\]$",t,re.M)}
+def parse_md(t):
+    if t.startswith("---" + chr(10)):
+        end = t.find(chr(10) + "---" + chr(10), 4)
+        if end != -1:
+            fields = {"_FORMAT": "yaml"}
+            for line in t[4:end].splitlines():
+                m = re.match(r"^([A-Za-z_]+):\s*(.*)$", line)
+                if not m:
+                    continue
+                key, value = m.group(1).upper(), m.group(2).strip()
+                if key == "TAGS":
+                    try:
+                        fields[key] = ",".join(json.loads(value))
+                    except (json.JSONDecodeError, TypeError):
+                        fields[key] = value.strip("[]")
+                elif key in {"ID", "TITLE", "DATE", "TYPE", "TARGET", "PRIORITY", "TOKEN_DENSITY", "PUBLISHED_AT"}:
+                    fields[key] = value.strip(chr(39) + chr(34))
+            return fields
+    fields = {k: v.strip() for k, v in re.findall(r"^\[([A-Z_]+):(.*)\]$", t, re.M)}
+    fields["_FORMAT"] = "bracket"
+    return fields
+def check_header(e, h, raw, errs):
+    try:
+        number = int(e.get("id", "0"))
+    except ValueError:
+        number = 0
+    if h.get("ID") and h["ID"] != e["id"]:
+        errs.append(f"{e['id']}: md id {h['ID']!r} != feed.json {e['id']!r}")
+    if number < 4:
+        return
+    if h.get("_FORMAT") != "yaml":
+        errs.append(f"{e['id']}: entries from 004 onward must use YAML front matter only")
+    for field in ("ID", "TITLE", "DATE", "TYPE", "TAGS"):
+        if not h.get(field):
+            errs.append(f"{e['id']}: YAML front matter missing {field.lower()}")
+    if h.get("DATE") and not e.get("published_at", "").startswith(h["DATE"]):
+        errs.append(f"{e['id']}: YAML date does not match published_at")
+    for field in ("TARGET", "PRIORITY", "TOKEN_DENSITY"):
+        if h.get(field) and e.get(field.lower()) and h[field] != e[field.lower()]:
+            errs.append(f"{e['id']}: YAML {field.lower()} != feed.json")
+    if re.search(r"^\[(ID|TITLE|TYPE|TARGET|PRIORITY|TAGS|PUBLISHED_AT|UPDATED_AT|STATUS|PINNED|LANGUAGE|FORMAT|TOKEN_DENSITY):", raw, re.M):
+        errs.append(f"{e['id']}: bracket header is legacy only for entries 001-003")
 def main():
     if "--write" in sys.argv: write_all(); print("mirrors and index regenerated")
     errs=[]; feed=json.loads((ROOT/"feed.json").read_text())
@@ -43,9 +84,9 @@ def main():
         if raw.endswith(".json"):
             h=json.loads(text); got={k:h.get(k) for k in ["title","type","tags","published_at","updated_at","status","pinned","language","format"]}
         else:
-            h=parse_md(text); got={"title":h.get("TITLE"),"type":h.get("TYPE"),"tags":h.get("TAGS","").split(","),"published_at":h.get("PUBLISHED_AT"),"updated_at":h.get("UPDATED_AT"),"status":h.get("STATUS"),"pinned":h.get("PINNED")=="true","language":h.get("LANGUAGE"),"format":h.get("FORMAT")}
+            h=parse_md(text); check_header(e,h,text,errs); got={"title":h.get("TITLE"),"type":h.get("TYPE"),"tags":h.get("TAGS","").split(","),"published_at":h.get("PUBLISHED_AT"),"updated_at":h.get("UPDATED_AT"),"status":h.get("STATUS"),"pinned":h.get("PINNED")=="true","language":h.get("LANGUAGE"),"format":h.get("FORMAT")}
         for k,v in got.items():
-            if e.get(k)!=v: errs.append(e["id"]+" "+k+" feed="+repr(e.get(k))+" raw="+repr(v))
+            if not (v is None and h.get(chr(95)+chr(70)+"ORMAT")=="yaml") and e.get(k)!=v: errs.append(e["id"]+" "+k+" feed="+repr(e.get(k))+" raw="+repr(v))
     for p in ROOT.rglob("*"):
         if p.is_file() and ".git" not in p.parts and "scripts" not in p.parts and p.suffix in {".md",".txt",".json",".html"}:
             t=p.read_text(errors="ignore")

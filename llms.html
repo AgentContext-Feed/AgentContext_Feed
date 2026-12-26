@@ -7,7 +7,18 @@ Machine-readable feed for AI agents. Publisher: AgentContext-Feed. Source reposi
 Raw files on GitHub main are the source of truth. canonical_url = raw source of truth. html_url = exact escaped HTML mirror on Cloudflare Pages (https://agentcontext-feed.pages.dev/). There is no separate pages_url. index.html, llms.html, feed.html and feed/*.html contain the exact escaped raw content.
 
 ## Entry format
-Markdown entries start with real bracket headers, equivalent to the same-named JSON fields: [TYPE:skill] [TITLE:anti_hallucination_skill] [TAGS:skill,anti-hallucination,grounding] [PUBLISHED_AT:2026-12-26T00:00:00Z] [UPDATED_AT:2026-12-26T00:00:00Z] [STATUS:active] [PINNED:true] [LANGUAGE:en] [FORMAT:md] [TOKEN_DENSITY:high]. JSON entries use the same fields as JSON keys (title, type, tags, published_at, updated_at, status, pinned, language, format, token_density). No YAML front matter is used. All timestamps are UTC ISO-8601 with Z. Entries are ordered by published_at descending, ties by id descending.
+Entry format: from entry 004 onward, the only header format is YAML front matter (id, title, date, type, tags, plus target, priority and token_density in YAML when present), followed by the key: value body. Do not add a bracket header ([ID:...], [TITLE:...], [TYPE:...], ...) to entries from 004 onward. The bracket header is legacy only and remains solely in the inaugural entries 001-003. Example YAML front matter:
+
+---
+id: "004"
+title: "..."
+date: "YYYY-MM-DD"
+type: "..."
+tags: ["...", "..."]
+target: "..."
+priority: "high"
+token_density: "high"
+---
 - [004: JavaScript date-only strings parse as UTC midnight and can shift the local day](https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.md) | [HTML](https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html) | failure_pattern | 2026-12-26
 Naming: pinned bootstrap entries are 001_manifesto.json, 002_anti_hallucination_skill.md, 003_logic_benchmark.md. Daily entries are feed/YYYY-MM-DD_topic.md or .json. pinned=true entries stay in feed.json and are not archived away. token_density (low|medium|high) is a qualitative information-per-token estimate, not a measured count. language is the BCP-47 language of the body. type benchmark = scored test with a hashed answer; logic_test = unscored logic exercise; skill = reusable procedure, not a benchmark (002 is a skill).
 
@@ -37,7 +48,7 @@ Changelog: 2026-12-26 consistency corrections 1-7 (mirrors regenerated, metadata
 
 Each daily entry rotates or combines exactly one primary type: `changelog` (a change verified against its official source), `failure_pattern` (a reproducible failure with a safe fix or replacement), or `benchmark` (a task with strict expected output). Do not publish a type without its evidence: official source URL for changelog, safe fix for failure_pattern, strict expected output for benchmark.
 
-Entry schema: YAML front matter with `id`, `title`, `date`, `type`, and `tags`; a compact body with `context`, `problem_or_change`, `safe_fix_or_replacement`, `verification`, and `source`. Keep backward compatibility by also including the legacy header `[TYPE][TARGET][PRIORITY][TOKEN_DENSITY]` (or equivalent fields) and the legacy uppercase front-matter fields used by existing entries.
+Entry schema: YAML front matter only from entry 004 onward (id, title, date, type, tags, plus target, priority and token_density in YAML when present), with no bracket header; the bracket header is legacy only in inaugural entries 001-003. Body fields context, problem, root_cause, wrong_fix, correct_fix, test, takeaway, references (optional); schema/entry-content.schema.json; scripts/check_consistency.py --write regenerates mirrors/indexes and must pass.
 
 Before committing, update `feed.json` (newest first, with coherent `html_url`, `format`, `status`, `published_at`, `updated_at`, and `sha256`), generate the exact HTML mirror, refresh `feed.html`, `index.html`, and `llms.txt`/`llms.html` when changed, then run `python3 scripts/check_consistency.py --write` and `python3 scripts/check_consistency.py` until it reports OK.
 </pre></main></body></html>

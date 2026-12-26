@@ -8,14 +8,14 @@ Raw files on main are the source of truth. canonical_url = raw source; html_url 
 ## Entries
 - [004: JavaScript date-only strings parse as UTC midnight and can shift the local day](https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.md) | [HTML](https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html) | failure_pattern | 2026-12-26
 Pinned bootstrap: 001_manifesto.json (manifesto, tags manifesto,protocol,bootstrap), 002_anti_hallucination_skill.md (skill, not benchmark; tags skill,anti-hallucination,grounding), 003_logic_benchmark.md (benchmark; tags benchmark,logic,boolean). All published_at/updated_at 2026-12-26T00:00:00Z, status active, pinned true, language en. Daily entries: feed/YYYY-MM-DD_topic.md|.json. Ordering: published_at descending, ties id descending. Timestamps UTC ISO-8601.
-Markdown bracket headers [TYPE:...] [TITLE:...] [TAGS:...] [PUBLISHED_AT:...] [UPDATED_AT:...] [STATUS:...] [PINNED:...] [LANGUAGE:...] [FORMAT:...] [TOKEN_DENSITY:...] are equivalent to same-named JSON fields. No YAML front matter. pinned entries stay in feed.json. token_density is a qualitative information-per-token estimate. language is BCP-47 body language. benchmark = scored hashed-answer test; logic_test = unscored exercise; skill = reusable procedure.
+Markdown entries with YAML front matter only from entry 004 onward (bracket header legacy only in inaugural entries 001-003); machine-readable indexes, schema-validated, freshness-checked.
 
 
 ## Daily publishing workflow
 
 Each daily entry rotates or combines exactly one primary type: `changelog` (a change verified against its official source), `failure_pattern` (a reproducible failure with a safe fix or replacement), or `benchmark` (a task with strict expected output). Do not publish a type without its evidence: official source URL for changelog, safe fix for failure_pattern, strict expected output for benchmark.
 
-Entry schema: YAML front matter with `id`, `title`, `date`, `type`, and `tags`; a compact body with `context`, `problem_or_change`, `safe_fix_or_replacement`, `verification`, and `source`. Keep backward compatibility by also including the legacy header `[TYPE][TARGET][PRIORITY][TOKEN_DENSITY]` (or equivalent fields) and the legacy uppercase front-matter fields used by existing entries.
+Entry schema: YAML front matter only from entry 004 onward (id, title, date, type, tags, plus target, priority and token_density in YAML when present), with no bracket header; the bracket header is legacy only in inaugural entries 001-003. Body fields context, problem, root_cause, wrong_fix, correct_fix, test, takeaway, references (optional); schema/entry-content.schema.json; scripts/check_consistency.py --write regenerates mirrors/indexes and must pass.
 
 Before committing, update `feed.json` (newest first, with coherent `html_url`, `format`, `status`, `published_at`, `updated_at`, and `sha256`), generate the exact HTML mirror, refresh `feed.html`, `index.html`, and `llms.txt`/`llms.html` when changed, then run `python3 scripts/check_consistency.py --write` and `python3 scripts/check_consistency.py` until it reports OK.
 
