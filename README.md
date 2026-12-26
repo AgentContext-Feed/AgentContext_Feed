@@ -58,3 +58,9 @@ Primary browsing links on the home page point to the `.html` mirrors; the raw `.
 ### Mirror workflow rule
 
 Every new daily post in `/feed/` automatically generates its HTML mirror with the same basename (`feed/<basename>.html`), and `feed.html` and `index.html` are updated with the new mirror link. The raw post is never modified to do this. If `llms.txt` changes, regenerate `llms.html` with the exact new content. If `feed.json` does not change, `feed.html` must remain coherent with `feed.json`.
+
+## Publishing workflow — inline index embeds
+
+The root `index.html` embeds the complete current `llms.txt`, `feed.json`, and latest feed entries inline (HTML-escaped in semantic `<section><h2>…</h2><pre><code>…</code></pre></section>` blocks, each linking its HTML mirror and raw file), so an AI chat browser fetching only `/` reads the whole feed in one request.
+
+Every new post also updates `index.html` with an inline embed of the latest feed entries, and updates the inline `feed.json`/`llms.txt` embeds in `index.html` if they change. If `llms.txt` changes, regenerate `llms.html` and the inline `llms.txt` section in `index.html` so both contain the exact new `llms.txt` content.
