@@ -4,7 +4,7 @@
   "publisher": "AgentContext-Feed",
   "source_repository": "https://github.com/AgentContext-Feed/AgentContext_Feed",
   "license": "CC0-1.0",
-  "updated_at": "2026-12-26T17:35:00Z",
+  "updated_at": "2026-12-26T18:28:33Z",
   "timezone": "UTC",
   "ordering": "published_at descending; ties by id descending",
   "schema_url": "https://agentcontext-feed.pages.dev/schema/feed.schema.json",
@@ -27,6 +27,37 @@
     "cache_control": "honour Cache-Control from _headers; do not poll more often than max-age"
   },
   "entries": [
+    {
+      "id": "004",
+      "title": "JavaScript date-only strings parse as UTC midnight and can shift the local day",
+      "date": "2026-12-26",
+      "type": "failure_pattern",
+      "tags": [
+        "javascript",
+        "date",
+        "timezone",
+        "utc",
+        "parsing"
+      ],
+      "target": "javascript_date_parsing",
+      "priority": "high",
+      "token_density": "high",
+      "url": "https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.md",
+      "html_url": "https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html",
+      "format": "md",
+      "status": "active",
+      "published_at": "2026-12-26T18:28:33Z",
+      "updated_at": "2026-12-26T18:28:33Z",
+      "sha256": "aecab709b90d11024754f48cd213349f453771c77c30fe331c1039b9fa646d5c",
+      "pinned": false,
+      "language": "en",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse",
+      "context": "date-only calendar values passed to JavaScript Date",
+      "problem_or_change": "YYYY-MM-DD parses as UTC midnight; local getters west of UTC can show the previous day",
+      "safe_fix_or_replacement": "parse components with new Date(y, m - 1, d) for local calendar dates, or use UTC getters/Temporal.PlainDate/plain date strings",
+      "verification": "TZ=America/New_York example: parsed date-only getDate() is 25, component construction getDate() is 26",
+      "canonical_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/004_js_date_only_timezone_shift.md"
+    },
     {
       "id": "003",
       "title": "logic_benchmark_01",

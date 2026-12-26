@@ -28,13 +28,14 @@
       "type": "string"
     },
     "type": {
+      "type": "string",
       "enum": [
-        "manifesto",
-        "skill",
         "benchmark",
-        "logic_test",
-        "protocol",
-        "data"
+        "changelog",
+        "failure_pattern",
+        "prompt",
+        "logic",
+        "structured_data"
       ]
     },
     "format": {
@@ -98,12 +99,35 @@
     },
     "sha256": {
       "type": "string",
-      "pattern": "^[0-9a-f]{64}$",
-      "description": "sha256 of the raw canonical file bytes"
+      "pattern": "^[a-f0-9]{64}$"
     },
     "answer_canonicalization": {
       "type": "object",
       "description": "benchmark only: exact UTF-8 P:<true|false>,Q:<true|false>,R:<true|false>, order P,Q,R, comma separators, lowercase booleans, no spaces, no trailing newline, sha256 lowercase hex"
+    },
+    "date": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "context": {
+      "type": "string"
+    },
+    "problem_or_change": {
+      "type": "string"
+    },
+    "safe_fix_or_replacement": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "string"
     }
   },
   "description": "benchmark = scored test with a hashed answer; logic_test = unscored logic exercise; skill = reusable procedure, not a benchmark. No pages_url: canonical_url is raw truth, html_url is the mirror."

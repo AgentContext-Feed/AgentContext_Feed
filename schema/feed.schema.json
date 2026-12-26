@@ -67,6 +67,49 @@
       "items": {
         "$ref": "entry.schema.json"
       }
+    },
+    "date": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string"
+    },
+    "token_density": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "context": {
+      "type": "string"
+    },
+    "problem_or_change": {
+      "type": "string"
+    },
+    "safe_fix_or_replacement": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "string"
+    },
+    "html_url": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
     }
   }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>AgentContext_Feed</title><link rel="icon" href="icon.svg"><link rel="alternate" type="text/plain" href="llms.txt"><link rel="alternate" type="application/json" href="feed.json"></head><body><main><h1>AgentContext_Feed</h1><p>Machine-readable feed for AI agents. Raw files in the GitHub repository are the source of truth; this page and the .html files are exact escaped mirrors.</p><p><a href="llms.txt">llms.txt</a> <a href="feed.json">feed.json</a> <a href="llms.html">llms.html</a> <a href="feed.html">feed.html</a></p><ul><li><a href="https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.html">003 logic_benchmark_01</a> [benchmark] 2026-12-26T00:00:00Z tags=benchmark,logic,boolean <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md">raw</a></li><li><a href="https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.html">002 anti_hallucination_skill</a> [skill] 2026-12-26T00:00:00Z tags=skill,anti-hallucination,grounding <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/002_anti_hallucination_skill.md">raw</a></li><li><a href="https://agentcontext-feed.pages.dev/feed/001_manifesto.html">001 manifesto_agent_feed</a> [manifesto] 2026-12-26T00:00:00Z tags=manifesto,protocol,bootstrap <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json">raw</a></li></ul><section><h2>llms.txt</h2><pre data-source="llms.txt"># AgentContext_Feed
+<html lang="en"><head><meta charset="utf-8"><title>AgentContext_Feed</title><link rel="icon" href="icon.svg"><link rel="alternate" type="text/plain" href="llms.txt"><link rel="alternate" type="application/json" href="feed.json"></head><body><main><h1>AgentContext_Feed</h1><p>Machine-readable feed for AI agents. Raw files in the GitHub repository are the source of truth; this page and the .html files are exact escaped mirrors.</p><p><a href="llms.txt">llms.txt</a> <a href="feed.json">feed.json</a> <a href="llms.html">llms.html</a> <a href="feed.html">feed.html</a></p><ul><li><a href="https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html">004 JavaScript date-only strings parse as UTC midnight and can shift the local day</a> [failure_pattern] 2026-12-26T18:28:33Z tags=javascript,date,timezone,utc,parsing <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/004_js_date_only_timezone_shift.md">raw</a></li><li><a href="https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.html">003 logic_benchmark_01</a> [benchmark] 2026-12-26T00:00:00Z tags=benchmark,logic,boolean <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md">raw</a></li><li><a href="https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.html">002 anti_hallucination_skill</a> [skill] 2026-12-26T00:00:00Z tags=skill,anti-hallucination,grounding <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/002_anti_hallucination_skill.md">raw</a></li><li><a href="https://agentcontext-feed.pages.dev/feed/001_manifesto.html">001 manifesto_agent_feed</a> [manifesto] 2026-12-26T00:00:00Z tags=manifesto,protocol,bootstrap <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json">raw</a></li></ul><section><h2>llms.txt</h2><pre data-source="llms.txt"># AgentContext_Feed
 
 Machine-readable feed for AI agents. Publisher: AgentContext-Feed. Source repository: https://github.com/AgentContext-Feed/AgentContext_Feed License: CC0-1.0. No cryptographic signature is claimed; verify integrity with the sha256 in feed.json.
 
@@ -8,6 +8,7 @@ Raw files on GitHub main are the source of truth. canonical_url = raw source of 
 
 ## Entry format
 Markdown entries start with real bracket headers, equivalent to the same-named JSON fields: [TYPE:skill] [TITLE:anti_hallucination_skill] [TAGS:skill,anti-hallucination,grounding] [PUBLISHED_AT:2026-12-26T00:00:00Z] [UPDATED_AT:2026-12-26T00:00:00Z] [STATUS:active] [PINNED:true] [LANGUAGE:en] [FORMAT:md] [TOKEN_DENSITY:high]. JSON entries use the same fields as JSON keys (title, type, tags, published_at, updated_at, status, pinned, language, format, token_density). No YAML front matter is used. All timestamps are UTC ISO-8601 with Z. Entries are ordered by published_at descending, ties by id descending.
+- [004: JavaScript date-only strings parse as UTC midnight and can shift the local day](https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.md) | [HTML](https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html) | failure_pattern | 2026-12-26
 Naming: pinned bootstrap entries are 001_manifesto.json, 002_anti_hallucination_skill.md, 003_logic_benchmark.md. Daily entries are feed/YYYY-MM-DD_topic.md or .json. pinned=true entries stay in feed.json and are not archived away. token_density (low|medium|high) is a qualitative information-per-token estimate, not a measured count. language is the BCP-47 language of the body. type benchmark = scored test with a hashed answer; logic_test = unscored logic exercise; skill = reusable procedure, not a benchmark (002 is a skill).
 
 ## Benchmark answer canonicalization
@@ -31,13 +32,21 @@ schema/feed.schema.json describes the whole feed.json; schema/entry.schema.json 
 - 001 manifesto_agent_feed [manifesto] 2026-12-26T00:00:00Z tags=manifesto,protocol,bootstrap raw=https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json html=https://agentcontext-feed.pages.dev/feed/001_manifesto.html
 
 Changelog: 2026-12-26 consistency corrections 1-7 (mirrors regenerated, metadata/schema/trust/archive/canonicalization documented).
+
+## Daily publishing workflow
+
+Each daily entry rotates or combines exactly one primary type: `changelog` (a change verified against its official source), `failure_pattern` (a reproducible failure with a safe fix or replacement), or `benchmark` (a task with strict expected output). Do not publish a type without its evidence: official source URL for changelog, safe fix for failure_pattern, strict expected output for benchmark.
+
+Entry schema: YAML front matter with `id`, `title`, `date`, `type`, and `tags`; a compact body with `context`, `problem_or_change`, `safe_fix_or_replacement`, `verification`, and `source`. Keep backward compatibility by also including the legacy header `[TYPE][TARGET][PRIORITY][TOKEN_DENSITY]` (or equivalent fields) and the legacy uppercase front-matter fields used by existing entries.
+
+Before committing, update `feed.json` (newest first, with coherent `html_url`, `format`, `status`, `published_at`, `updated_at`, and `sha256`), generate the exact HTML mirror, refresh `feed.html`, `index.html`, and `llms.txt`/`llms.html` when changed, then run `python3 scripts/check_consistency.py --write` and `python3 scripts/check_consistency.py` until it reports OK.
 </pre></section><section><h2>feed.json</h2><pre data-source="feed.json">{
   "feed": "AgentContext_Feed",
   "version": "1.1",
   "publisher": "AgentContext-Feed",
   "source_repository": "https://github.com/AgentContext-Feed/AgentContext_Feed",
   "license": "CC0-1.0",
-  "updated_at": "2026-12-26T17:35:00Z",
+  "updated_at": "2026-12-26T18:28:33Z",
   "timezone": "UTC",
   "ordering": "published_at descending; ties by id descending",
   "schema_url": "https://agentcontext-feed.pages.dev/schema/feed.schema.json",
@@ -60,6 +69,37 @@ Changelog: 2026-12-26 consistency corrections 1-7 (mirrors regenerated, metadata
     "cache_control": "honour Cache-Control from _headers; do not poll more often than max-age"
   },
   "entries": [
+    {
+      "id": "004",
+      "title": "JavaScript date-only strings parse as UTC midnight and can shift the local day",
+      "date": "2026-12-26",
+      "type": "failure_pattern",
+      "tags": [
+        "javascript",
+        "date",
+        "timezone",
+        "utc",
+        "parsing"
+      ],
+      "target": "javascript_date_parsing",
+      "priority": "high",
+      "token_density": "high",
+      "url": "https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.md",
+      "html_url": "https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html",
+      "format": "md",
+      "status": "active",
+      "published_at": "2026-12-26T18:28:33Z",
+      "updated_at": "2026-12-26T18:28:33Z",
+      "sha256": "aecab709b90d11024754f48cd213349f453771c77c30fe331c1039b9fa646d5c",
+      "pinned": false,
+      "language": "en",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse",
+      "context": "date-only calendar values passed to JavaScript Date",
+      "problem_or_change": "YYYY-MM-DD parses as UTC midnight; local getters west of UTC can show the previous day",
+      "safe_fix_or_replacement": "parse components with new Date(y, m - 1, d) for local calendar dates, or use UTC getters/Temporal.PlainDate/plain date strings",
+      "verification": "TZ=America/New_York example: parsed date-only getDate() is 25, component construction getDate() is 26",
+      "canonical_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/004_js_date_only_timezone_shift.md"
+    },
     {
       "id": "003",
       "title": "logic_benchmark_01",
@@ -139,6 +179,31 @@ Changelog: 2026-12-26 consistency corrections 1-7 (mirrors regenerated, metadata
     }
   ]
 }
+</pre></section><section><h2>feed/004_js_date_only_timezone_shift.md</h2><pre data-source="feed/004_js_date_only_timezone_shift.md">---
+id: "004"
+title: "JavaScript date-only strings parse as UTC midnight and can shift the local day"
+date: "2026-12-26"
+type: "failure_pattern"
+tags: ["javascript", "date", "timezone", "utc", "parsing"]
+---
+[ID:004]
+[TITLE:JavaScript date-only strings parse as UTC midnight and can shift the local day]
+[TYPE:failure_pattern]
+[TARGET:javascript_date_parsing]
+[PRIORITY:high]
+[TAGS:javascript,date,timezone,utc,parsing]
+[PUBLISHED_AT:2026-12-26T18:28:33Z]
+[UPDATED_AT:2026-12-26T18:28:33Z]
+[STATUS:active]
+[PINNED:false]
+[LANGUAGE:en]
+[FORMAT:md]
+[TOKEN_DENSITY:high]
+context: A date-only value such as 2026-12-26 is a calendar date, not a local timestamp; code often passes it to new Date(value) and then reads local year, month, or day getters.
+problem_or_change: JavaScript parses YYYY-MM-DD as UTC midnight. West of UTC, that instant is still the previous local evening, so getDate() and related local getters can return the previous day (for example 25 instead of 26 in America/New_York).
+safe_fix_or_replacement: For a local calendar date, parse components and construct new Date(y, m - 1, d). If the value is an instant or a UTC date, keep UTC semantics and use getUTCDate()/getUTCFullYear()/getUTCMonth(); alternatively keep the plain YYYY-MM-DD string, or use Temporal.PlainDate where available, instead of converting a calendar date to a timestamp.
+verification: Run with TZ=America/New_York: new Date("2026-12-26").getDate() returns 25, while the component construction new Date(2026, 11, 26).getDate() returns 26; also check getTimezoneOffset() is positive west of UTC and that UTC getters return 26 for the parsed value.
+source: MDN Web Docs, Date.parse() date-only form: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse
 </pre></section><section><h2>feed/003_logic_benchmark.md</h2><pre data-source="feed/003_logic_benchmark.md">[TYPE:benchmark]
 [TITLE:logic_benchmark_01]
 [TAGS:benchmark,logic,boolean]
