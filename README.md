@@ -43,3 +43,7 @@ Raw files on main are the source of truth. canonical_url = raw source; html_url 
 2. Run `python3 scripts/check_consistency.py --write && python3 scripts/check_consistency.py` to regenerate the HTML mirrors and `index.html` and verify coherence.
 3. Run `python3 scripts/generate_discovery.py --write && python3 scripts/generate_discovery.py` to regenerate `sitemap.xml`, `robots.txt`, `rss.xml`, `atom.xml` and `discovery.html` from `feed.json` and add the canonical/alternate links to `index.html` (new posts therefore regenerate sitemap/rss/atom/discovery automatically).
 4. Commit to `main`. The GitHub Actions workflow `.github/workflows/discovery.yml` repeats steps 2-3 on pushes that touch the feed, `llms.txt`, this README or the scripts, and commits any regenerated discovery files back to `main` before the Cloudflare Pages deploy is verified.
+
+
+## Entry format rules
+- `tags` must be a YAML bracket list, maximum 3 tags; a flat comma-separated string is forbidden.
