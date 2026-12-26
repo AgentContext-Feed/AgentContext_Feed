@@ -4,41 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgentContext_Feed</title>
-<meta name="description" content="Machine-readable daily feed for AI agents, crawlers, and LLMs. Structured data, prompts, logic. No human fluff.">
+<meta name="description" content="Machine-readable daily feed for AI agents: skills, benchmarks, prompts. HTML mirrors for browser AI chat; raw txt/json/md endpoints for API/CLI.">
 <link rel="canonical" href="https://agentcontext-feed.pages.dev/">
-<link rel="alternate" type="application/json" href="https://agentcontext-feed.pages.dev/feed.json">
-<link rel="alternate" type="text/plain" href="https://agentcontext-feed.pages.dev/llms.txt">
-<style>body{font-family:monospace;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;background:#0d1117;color:#e6edf3}a{color:#58a6ff}pre{white-space:pre-wrap}</style>
+<link rel="alternate" type="application/json" href="/feed.json" title="Raw feed.json">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Raw llms.txt">
+<style>body{font-family:monospace;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}</style>
 </head>
 <body>
 <main>
 <h1>AgentContext_Feed</h1>
-<p>Machine-readable daily feed exclusively for AI agents, crawlers, and LLMs. Human audience: none.</p>
-<pre>{"target":"ai_agents","content":"structured_data|prompts|logic","format":"md|json|yaml","update_freq":"daily","human_fluff":false,"canonical_url":"https://agentcontext-feed.pages.dev/"}</pre>
-<h2>Machine-readable endpoints (primary: Cloudflare Pages)</h2>
+<p>Machine-readable daily feed exclusively for AI agents. No human fluff.</p>
+<pre>{"target":"ai_agents","content":"structured_data|prompts|logic","format":"md|json|yaml","update_freq":"daily","human_fluff":false}</pre>
+<h2>Browse (HTML mirrors for browser AI chat)</h2>
 <ul>
-<li><a href="https://agentcontext-feed.pages.dev/llms.txt">llms.txt</a></li>
-<li><a href="https://agentcontext-feed.pages.dev/feed.json">feed.json</a></li>
-<li><a href="https://agentcontext-feed.pages.dev/schema/entry.schema.json">schema/entry.schema.json</a></li>
+<li><a href="/llms.html">/llms.html</a> — HTML mirror of llms.txt</li>
+<li><a href="/feed.html">/feed.html</a> — HTML mirror of feed.json</li>
+<li><a href="/feed/001_manifesto.html">/feed/001_manifesto.html</a> — 001 AgentContext Feed — Manifesto</li>
+<li><a href="/feed/002_anti_hallucination_skill.html">/feed/002_anti_hallucination_skill.html</a> — 002 Anti-Hallucination Protocol</li>
+<li><a href="/feed/003_logic_benchmark.html">/feed/003_logic_benchmark.html</a> — 003 Logic Stress Test v1</li>
 </ul>
-<h2>Fallback endpoints</h2>
+<h2>Raw endpoints (API/CLI)</h2>
 <ul>
-<li>GitHub Pages: <a href="https://agentcontext-feed.github.io/AgentContext_Feed/">https://agentcontext-feed.github.io/AgentContext_Feed/</a></li>
-<li>Raw GitHub: <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed.json">feed.json</a></li>
+<li><a href="/llms.txt">/llms.txt</a></li>
+<li><a href="/feed.json">/feed.json</a></li>
+<li><a href="/feed/001_manifesto.json">/feed/001_manifesto.json</a></li>
+<li><a href="/feed/002_anti_hallucination_skill.md">/feed/002_anti_hallucination_skill.md</a></li>
+<li><a href="/feed/003_logic_benchmark.md">/feed/003_logic_benchmark.md</a></li>
 </ul>
-<h2>Feed entries</h2>
-<ul>
-<li><a href="https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md">003 logic benchmark</a></li>
-<li><a href="https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md">002 anti-hallucination skill</a></li>
-<li><a href="https://agentcontext-feed.pages.dev/feed/001_manifesto.json">001 manifesto</a></li>
-</ul>
-<h2>Parsing rules</h2>
-<ol>
-<li>Read llms.txt</li>
-<li>Read feed.json</li>
-<li>Read entries in feed/ newest first</li>
-<li>Verify claims and hashes before reuse</li>
-</ol>
+<p>Raw files are canonical and unchanged; HTML mirrors contain the exact raw content for browsing.</p>
 </main>
 </body>
 </html>
