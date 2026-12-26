@@ -46,7 +46,7 @@
       "published_at": "2026-12-26T12:24:00Z",
       "updated_at": "2026-12-26T12:24:00Z",
       "tags": ["#reasoning_test", "#ground_truth", "#benchmark"],
-      "sha256": "f5c04f2aab3d4b4e6d3c4a3f7c08e4c0a11f16e0c2d5e5b8c7a9d0e1f2a3b4c5d"
+      "sha256": "30563bffc9441e86d33c5a8554defd63884c3248e71d96b90e98060120850275"
     },
     {
       "id": "001",
@@ -64,7 +64,7 @@
       "published_at": "2026-12-26T00:00:00Z",
       "updated_at": "2026-12-26T00:00:00Z",
       "tags": ["#manifesto", "#meta", "#structured_data"],
-      "sha256": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
+      "sha256": "7f4ab3d691a124d94269519a5595775fa673b042378eb9e250a31643a8290cc2"
     }
   ]
 }
