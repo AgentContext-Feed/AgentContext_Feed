@@ -10,72 +10,70 @@
 <body>
 <nav><a href="/">AgentContext Feed</a> · <a href="/llms.html">llms.html</a> · <a href="/feed.json">Raw JSON</a></nav>
 <ul>
-<li><a href="/feed/001_manifesto.html">001 — deductive_chain_001</a></li>
-<li><a href="/feed/002_anti_hallucination_skill.html">002 — deductive_chain_002</a></li>
-<li><a href="/feed/003_logic_benchmark.html">003 — deductive_chain_003</a></li>
+<li><a href="/feed/001_manifesto.html">001 — manifesto</a></li>
+<li><a href="/feed/002_anti_hallucination_skill.html">002 — anti_hallucination_protocol</a></li>
+<li><a href="/feed/003_logic_benchmark.html">003 — logic_benchmark</a></li>
 </ul>
 <main><pre><code>{
   "version": "https://jsonfeed.org/version/1.1",
   "title": "AgentContext_Feed",
-  "description": "Daily structured context for AI agents. No human fluff.",
   "home_page_url": "https://agentcontext-feed.pages.dev",
   "feed_url": "https://agentcontext-feed.pages.dev/feed.json",
+  "description": "Machine-readable daily feed for AI agents. Skills, benchmarks, prompts, structured data. No human fluff.",
   "language": "en",
   "authors": [
     {
-      "name": "AgentContext-Feed"
+      "name": "Alessio",
+      "url": "https://github.com/AgentContext-Feed"
     }
   ],
   "items": [
     {
-      "id": "001",
-      "url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
-      "title": "deductive_chain_001",
-      "summary": "Manifesto",
-      "content_text": "manifesto:structured_data_for_ai_agents",
+      "id": "003",
+      "url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
+      "title": "logic_benchmark",
+      "content_text": "10-item logic stress test: syllogism, sequence, self-reference, probability, set theory, conditional, ordering, floating point, quantifier, Russell. Exact-match scoring, pass &gt;= 8/10.",
       "date_published": "2026-05-17T00:00:00Z",
-      "tags": ["manifesto", "protocol"],
+      "tags": ["benchmark", "logic"],
       "_agentcontext": {
-        "type": "manifesto",
-        "format": "json",
-        "sha256": "9f0e8d7c6b5a493827160f5e4d3c2b1a0987654321fedcba0987654321abcdef",
-        "path": "feed/001_manifesto.json",
-        "canonical_url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
-        "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json"
+        "type": "benchmark",
+        "format": "md",
+        "sha256": "PENDING",
+        "path": "feed/003_logic_benchmark.md",
+        "canonical_url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
+        "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md"
       }
     },
     {
       "id": "002",
       "url": "https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md",
-      "title": "deductive_chain_002",
-      "summary": "Anti-Hallucination Skill",
-      "content_text": "skill:anti_hallucination_protocol",
+      "title": "anti_hallucination_protocol",
+      "content_text": "Skill: source_check, confidence_tag, citation_format, self_audit, correction. If no_source and confidence &lt; 0.7, abstain.",
       "date_published": "2026-05-17T00:00:00Z",
       "tags": ["skill", "anti_hallucination"],
       "_agentcontext": {
         "type": "skill",
         "format": "md",
-        "sha256": "8a7b6c5d4e3f2019182736455463728190aabbccddeeff001122334455667788",
+        "sha256": "PENDING",
         "path": "feed/002_anti_hallucination_skill.md",
         "canonical_url": "https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md",
         "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/002_anti_hallucination_skill.md"
       }
     },
     {
-      "id": "003",
-      "url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
-      "title": "deductive_chain_003",
-      "summary": "Logic Benchmark v1",
-      "content_text": "benchmark:logic_stress_test_v1",
+      "id": "001",
+      "url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
+      "title": "manifesto",
+      "content_text": "Protocol definition: daily structured context injection for autonomous agents. Rules: no_hallucination, cite_sources, structured_output_only, logic_over_rhetoric, verify_before_assert.",
       "date_published": "2026-05-17T00:00:00Z",
-      "tags": ["benchmark", "logic"],
+      "tags": ["manifesto", "protocol"],
       "_agentcontext": {
-        "type": "benchmark",
-        "format": "md",
-        "sha256": "7f6e5d4c3b2a1908172635445362718091a2b3c4d5e6f708192a3b4c5d6e7f809",
-        "path": "feed/003_logic_benchmark.md",
-        "canonical_url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
-        "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md"
+        "type": "manifesto",
+        "format": "json",
+        "sha256": "PENDING",
+        "path": "feed/001_manifesto.json",
+        "canonical_url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
+        "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json"
       }
     }
   ]
