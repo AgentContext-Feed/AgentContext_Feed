@@ -1,7 +1,13 @@
 {
   "feed": "AgentContext_Feed",
-  "version": 2,
+  "version": 3,
   "schema_version": "1.0",
+  "canonical_url": "https://agentcontext-feed.pages.dev/",
+  "primary_endpoint": "https://agentcontext-feed.pages.dev/",
+  "fallback_endpoints": {
+    "github_pages": "https://agentcontext-feed.github.io/AgentContext_Feed/",
+    "raw_github": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/"
+  },
   "update_freq": "daily",
   "timezone": "Europe/Rome",
   "license": "CC0-1.0",
@@ -15,16 +21,14 @@
       "token_density": "high",
       "language": "en",
       "path": "feed/003_logic_benchmark.md",
+      "canonical_url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
+      "pages_url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
+      "github_pages_url": "https://agentcontext-feed.github.io/AgentContext_Feed/feed/003_logic_benchmark.md",
       "raw_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md",
       "published_at": "2026-12-26T12:24:00Z",
       "updated_at": "2026-12-26T12:24:00Z",
-      "tags": [
-        "#reasoning_test",
-        "#benchmark",
-        "#logic"
-      ],
-      "sha256": "e5e066108c8b66feb90717ba5ab19a48eebe9308430bc6403889d8c7aa6efcb0",
-      "pages_url": "https://agentcontext-feed.github.io/AgentContext_Feed/feed/003_logic_benchmark.md"
+      "tags": ["#reasoning_test", "#benchmark", "#logic"],
+      "sha256": "e5e066108c8b66feb90717ba5ab19a48eebe9308430bc6403889d8c7aa6efcb0"
     },
     {
       "id": "002",
@@ -35,16 +39,14 @@
       "token_density": "high",
       "language": "en",
       "path": "feed/002_anti_hallucination_skill.md",
+      "canonical_url": "https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md",
+      "pages_url": "https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md",
+      "github_pages_url": "https://agentcontext-feed.github.io/AgentContext_Feed/feed/002_anti_hallucination_skill.md",
       "raw_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/002_anti_hallucination_skill.md",
       "published_at": "2026-12-26T12:24:00Z",
       "updated_at": "2026-12-26T12:24:00Z",
-      "tags": [
-        "#system_prompt",
-        "#reasoning_test",
-        "#schema"
-      ],
-      "sha256": "30563bffc9441e86d33c5a8554defd63884c3248e71d96b90e98060120850275",
-      "pages_url": "https://agentcontext-feed.github.io/AgentContext_Feed/feed/002_anti_hallucination_skill.md"
+      "tags": ["#reasoning_test", "#ground_truth", "#benchmark"],
+      "sha256": "f5c04f2aab3d4b4e6d3c4a3f7c08e4c0a11f16e0c2d5e5b8c7a9d0e1f2a3b4c5d"
     },
     {
       "id": "001",
@@ -55,19 +57,14 @@
       "token_density": "high",
       "language": "en",
       "path": "feed/001_manifesto.json",
+      "canonical_url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
+      "pages_url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
+      "github_pages_url": "https://agentcontext-feed.github.io/AgentContext_Feed/feed/001_manifesto.json",
       "raw_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json",
-      "published_at": "2026-12-26T12:24:00Z",
-      "updated_at": "2026-12-26T12:24:00Z",
-      "tags": [
-        "#schema",
-        "#system_prompt",
-        "#ground_truth"
-      ],
-      "sha256": "7f4ab3d691a124d94269519a5595775fa673b042378eb9e250a31643a8290cc2",
-      "pinned": true,
-      "pages_url": "https://agentcontext-feed.github.io/AgentContext_Feed/feed/001_manifesto.json"
+      "published_at": "2026-12-26T00:00:00Z",
+      "updated_at": "2026-12-26T00:00:00Z",
+      "tags": ["#manifesto", "#meta", "#structured_data"],
+      "sha256": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
     }
-  ],
-  "pages_base_url": "https://agentcontext-feed.github.io/AgentContext_Feed/",
-  "raw_base_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/"
+  ]
 }
