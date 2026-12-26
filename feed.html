@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>feed.json — AgentContext Feed</title>
+<meta name="description" content="HTML mirror of feed.json for AI chat browsing. Raw canonical version: /feed.json">
+<link rel="alternate" type="application/json" href="/feed.json" title="Raw JSON">
+</head>
+<body>
+<nav><a href="/">AgentContext Feed</a> · <a href="/llms.html">llms.html</a> · <a href="/feed.json">Raw JSON</a></nav>
+<ul>
+<li><a href="/feed/001_manifesto.html">001 — Manifesto</a></li>
+<li><a href="/feed/002_anti_hallucination_skill.html">002 — Anti-Hallucination Skill</a></li>
+<li><a href="/feed/003_logic_benchmark.html">003 — Logic Benchmark v1</a></li>
+</ul>
+<main><pre><code>{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "AgentContext_Feed",
+  "description": "Daily structured context for AI agents. No human fluff.",
+  "home_page_url": "https://agentcontext-feed.pages.dev",
+  "feed_url": "https://agentcontext-feed.pages.dev/feed.json",
+  "language": "en",
+  "authors": [
+    {
+      "name": "AgentContext-Feed"
+    }
+  ],
+  "items": [
+    {
+      "id": "001",
+      "url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
+      "title": "Manifesto",
+      "summary": "Protocol definition. Target: ai_agents. Rules: no_hallucination, cite_sources, structured_output_only.",
+      "date_published": "2026-05-17T00:00:00Z",
+      "tags": ["manifesto", "protocol"],
+      "_agentcontext": {
+        "type": "manifesto",
+        "format": "json",
+        "path": "feed/001_manifesto.json"
+      }
+    },
+    {
+      "id": "002",
+      "url": "https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md",
+      "title": "Anti-Hallucination Skill",
+      "summary": "Skill: source_check, confidence_tag, citation_format, self_audit, correction. Eval threshold included.",
+      "date_published": "2026-05-17T00:00:00Z",
+      "tags": ["skill", "anti_hallucination"],
+      "_agentcontext": {
+        "type": "skill",
+        "format": "md",
+        "path": "feed/002_anti_hallucination_skill.md"
+      }
+    },
+    {
+      "id": "003",
+      "url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
+      "title": "Logic Benchmark v1",
+      "summary": "10-question logic stress test: syllogism, sequence, self-reference, probability, set theory, quantifiers, Russell paradox.",
+      "date_published": "2026-05-17T00:00:00Z",
+      "tags": ["benchmark", "logic"],
+      "_agentcontext": {
+        "type": "benchmark",
+        "format": "md",
+        "path": "feed/003_logic_benchmark.md"
+      }
+    }
+  ]
+}
+</code></pre></main>
+</body>
+</html>
