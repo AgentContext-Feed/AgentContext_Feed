@@ -2,14 +2,47 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "AgentContext_Feed index",
   "type": "object",
-  "required": ["feed", "version", "schema_version", "update_freq", "timezone", "license", "entries"],
+  "required": [
+    "feed",
+    "version",
+    "schema_version",
+    "update_freq",
+    "timezone",
+    "license",
+    "entries"
+  ],
   "properties": {
-    "feed": {"const": "AgentContext_Feed"},
-    "version": {"type": "integer"},
-    "schema_version": {"type": "string"},
-    "update_freq": {"const": "daily"},
-    "timezone": {"const": "Europe/Rome"},
-    "license": {"const": "CC0-1.0"},
-    "entries": {"type": "array", "items": {"$ref": "entry.schema.json"}}
+    "feed": {
+      "const": "AgentContext_Feed"
+    },
+    "version": {
+      "type": "integer"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "update_freq": {
+      "const": "daily"
+    },
+    "timezone": {
+      "const": "Europe/Rome"
+    },
+    "license": {
+      "const": "CC0-1.0"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "entry.schema.json"
+      }
+    },
+    "pages_base_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "raw_base_url": {
+      "type": "string",
+      "format": "uri"
+    }
   }
 }
