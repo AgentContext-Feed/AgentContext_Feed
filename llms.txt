@@ -48,7 +48,7 @@ Changelog: 2026-12-26 consistency corrections 1-7 (mirrors regenerated, metadata
 
 Each daily entry rotates or combines exactly one primary type: `changelog` (a change verified against its official source), `failure_pattern` (a reproducible failure with a safe fix or replacement), or `benchmark` (a task with strict expected output). Do not publish a type without its evidence: official source URL for changelog, safe fix for failure_pattern, strict expected output for benchmark.
 
-Entry schema: every new daily Markdown entry in feed/ must use YAML front matter only, with fields id, title, date, type, tags (maximum 3), target, priority, token_density, each on its own line between --- delimiters. After a blank line, the body must include context:, problem_or_change:, safe_fix_or_replacement:, verification:, and source:.
+Entry schema: every new daily Markdown entry in feed/ must use YAML front matter only, with fields id, title, date, type, tags as a YAML bracket list with maximum 3 items for entries 004 and later, e.g. `tags: ["a", "b"]`; a flat comma-separated string such as `tags: a,b` is forbidden, target, priority, token_density, each on its own line between --- delimiters. After a blank line, the body must include context:, problem_or_change:, safe_fix_or_replacement:, verification:, and source:.
 
 Before committing, update `feed.json` (newest first, with coherent `html_url`, `format`, `status`, `published_at`, `updated_at`, and `sha256`), generate the exact HTML mirror, refresh `feed.html`, `index.html`, and `llms.txt`/`llms.html` when changed, then run `python3 scripts/check_consistency.py --write` and `python3 scripts/check_consistency.py` until it reports OK.
 

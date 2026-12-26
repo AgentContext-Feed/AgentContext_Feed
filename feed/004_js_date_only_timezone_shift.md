@@ -3,7 +3,7 @@ id: "004"
 title: "JavaScript date-only strings parse as UTC midnight and can shift the local day"
 date: "2026-12-26"
 type: "failure_pattern"
-tags: javascript,date,timezone
+tags: ["javascript", "date", "timezone"]
 target: "javascript_date_parsing"
 priority: "high"
 token_density: "high"

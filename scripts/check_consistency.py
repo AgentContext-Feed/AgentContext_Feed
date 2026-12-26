@@ -61,6 +61,19 @@ def check_header(e, h, raw, errs):
     for field in ("TARGET", "PRIORITY", "TOKEN_DENSITY"):
         if h.get(field) and e.get(field.lower()) and h[field] != e[field.lower()]:
             errs.append(f"{e['id']}: YAML {field.lower()} != feed.json")
+    if not isinstance(e.get("tags"), list) or not 1 <= len(e["tags"]) <= 3 or not all(isinstance(t, str) and t for t in e["tags"]):
+        errs.append(f"{e['id']}: tags must be a list of 1-3 strings (maximum 3)")
+    if e["id"] >= "004":
+        m = re.search(r"^tags:[ 	]*(.+?)[ 	]*$", raw, re.M)
+        tags_ok = False
+        if m:
+            try:
+                parsed_tags = json.loads(m.group(1))
+                tags_ok = isinstance(parsed_tags, list) and 1 <= len(parsed_tags) <= 3 and all(isinstance(t, str) and t for t in parsed_tags) and parsed_tags == e.get("tags")
+            except Exception:
+                tags_ok = False
+        if not tags_ok:
+            errs.append(f"{e['id']}: YAML tags must be a YAML bracket list with maximum 3 items; flat comma-separated string is forbidden")
     if re.search(r"^\[(ID|TITLE|TYPE|TARGET|PRIORITY|TAGS|PUBLISHED_AT|UPDATED_AT|STATUS|PINNED|LANGUAGE|FORMAT|TOKEN_DENSITY):", raw, re.M):
         errs.append(f"{e['id']}: bracket header is legacy only for entries 001-003")
 def main():
@@ -70,6 +83,13 @@ def main():
         try: json.loads((ROOT/s).read_text())
         except Exception as ex: errs.append(s+": "+str(ex))
     if not feed.get("updated_at"): errs.append("feed.updated_at missing")
+    for doc in ("README.md", "llms.txt"):
+        doc_text = (ROOT/doc).read_text()
+        if "YAML bracket list" not in doc_text or "maximum 3" not in doc_text or "flat comma-separated string" not in doc_text or "forbidden" not in doc_text:
+            errs.append(f"{doc}: tags rule missing (YAML bracket list, maximum 3, flat comma-separated string forbidden)")
+    tags_schema = json.loads((ROOT/"schema/entry.schema.json").read_text()).get("properties", {}).get("tags", {})
+    if tags_schema.get("type") != "array" or tags_schema.get("maxItems") != 3:
+        errs.append("schema/entry.schema.json: tags must be type array with maxItems 3")
     dates=[e["published_at"] for e in feed["entries"]]
     if dates!=sorted(dates,reverse=True): errs.append("entries not published_at desc")
     index=(ROOT/"index.html").read_text()

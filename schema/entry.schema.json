@@ -75,8 +75,13 @@
     },
     "tags": {
       "type": "array",
+      "description": "YAML frontmatter tags must be a bracket list with maximum 3 items; a flat comma-separated string is forbidden",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     },
     "token_density": {

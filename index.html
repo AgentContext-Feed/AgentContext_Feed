@@ -49,7 +49,7 @@ Changelog: 2026-12-26 consistency corrections 1-7 (mirrors regenerated, metadata
 
 Each daily entry rotates or combines exactly one primary type: `changelog` (a change verified against its official source), `failure_pattern` (a reproducible failure with a safe fix or replacement), or `benchmark` (a task with strict expected output). Do not publish a type without its evidence: official source URL for changelog, safe fix for failure_pattern, strict expected output for benchmark.
 
-Entry schema: every new daily Markdown entry in feed/ must use YAML front matter only, with fields id, title, date, type, tags (maximum 3), target, priority, token_density, each on its own line between --- delimiters. After a blank line, the body must include context:, problem_or_change:, safe_fix_or_replacement:, verification:, and source:.
+Entry schema: every new daily Markdown entry in feed/ must use YAML front matter only, with fields id, title, date, type, tags as a YAML bracket list with maximum 3 items for entries 004 and later, e.g. `tags: ["a", "b"]`; a flat comma-separated string such as `tags: a,b` is forbidden, target, priority, token_density, each on its own line between --- delimiters. After a blank line, the body must include context:, problem_or_change:, safe_fix_or_replacement:, verification:, and source:.
 
 Before committing, update `feed.json` (newest first, with coherent `html_url`, `format`, `status`, `published_at`, `updated_at`, and `sha256`), generate the exact HTML mirror, refresh `feed.html`, `index.html`, and `llms.txt`/`llms.html` when changed, then run `python3 scripts/check_consistency.py --write` and `python3 scripts/check_consistency.py` until it reports OK.
 
@@ -137,7 +137,7 @@ Before committing, update `feed.json` (newest first, with coherent `html_url`, `
       "status": "active",
       "published_at": "2026-12-26T18:28:33Z",
       "updated_at": "2026-12-26T20:07:59Z",
-      "sha256": "ae81d49f3514f1f45a88a86b1489923060330c2ac900a1e192eb305a998e131c",
+      "sha256": "14b48275211955067687cd291691bfb66c178c06ded9f55f04fafa526405ef8e",
       "pinned": false,
       "language": "en",
       "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse",
@@ -252,7 +252,7 @@ id: "004"
 title: "JavaScript date-only strings parse as UTC midnight and can shift the local day"
 date: "2026-12-26"
 type: "failure_pattern"
-tags: javascript,date,timezone
+tags: ["javascript", "date", "timezone"]
 target: "javascript_date_parsing"
 priority: "high"
 token_density: "high"
