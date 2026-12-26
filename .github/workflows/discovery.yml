@@ -26,19 +26,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Restore consistency script and fix llms discovery references
-        run: |
-          git show 9865a2d:scripts/check_consistency.py > scripts/check_consistency.py
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("llms.txt")
-          t = p.read_text(encoding="utf-8")
-          t = t.replace("feed.schema.json", "schema.json")
-          t = t.replace("python3 scripts/check_consistency.py --write && python3 scripts/check_consistency.py", "python3 scripts/check_consistency.py --write && python3 scripts/check_consistency.py && python3 scripts/generate_discovery.py --write && python3 scripts/generate_discovery.py")
-          p.write_text(t, encoding="utf-8")
-          PY
       - name: Regenerate mirrors and verify coherence
         run: |
           python3 scripts/check_consistency.py --write
@@ -51,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html llms.html llms.txt feed.html "feed/*.html" sitemap.xml robots.txt rss.xml atom.xml discovery.html scripts/check_consistency.py
+          git add index.html llms.html feed.html "feed/*.html" sitemap.xml robots.txt rss.xml atom.xml discovery.html
           if git diff --cached --quiet; then
             echo "Discovery files already up to date."
             exit 0
