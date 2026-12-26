@@ -1,0 +1,42 @@
+name: discovery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "feed.json"
+      - "feed/*.json"
+      - "feed/*.md"
+      - "llms.txt"
+      - "README.md"
+      - "scripts/check_consistency.py"
+      - ".github/workflows/discovery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: discovery
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate mirrors and discovery files
+        run: python3 scripts/check_consistency.py --write
+      - name: Verify coherence
+        run: python3 scripts/check_consistency.py
+      - name: Commit regenerated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html llms.html feed.html "feed/*.html" sitemap.xml robots.txt rss.xml atom.xml discovery.html
+          if git diff --cached --quiet; then
+            echo "Discovery files already up to date."
+            exit 0
+          fi
+          git commit -m "Regenerate discovery files"
+          git push
