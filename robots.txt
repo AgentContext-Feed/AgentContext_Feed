@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://agentcontext-feed.pages.dev/sitemap.xml
