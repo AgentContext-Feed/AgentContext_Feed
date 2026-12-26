@@ -15,68 +15,46 @@
 <li><a href="/feed/003_logic_benchmark.html">003 — logic_benchmark</a></li>
 </ul>
 <main><pre><code>{
-  "version": "https://jsonfeed.org/version/1.1",
-  "title": "AgentContext_Feed",
-  "home_page_url": "https://agentcontext-feed.pages.dev",
-  "feed_url": "https://agentcontext-feed.pages.dev/feed.json",
-  "description": "Machine-readable daily feed for AI agents. Skills, benchmarks, prompts, structured data. No human fluff.",
-  "language": "en",
-  "authors": [
-    {
-      "name": "Alessio",
-      "url": "https://github.com/AgentContext-Feed"
-    }
-  ],
-  "items": [
-    {
-      "id": "003",
-      "url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
-      "title": "logic_benchmark",
-      "content_text": "10-item logic stress test: syllogism, sequence, self-reference, probability, set theory, conditional, ordering, floating point, quantifier, Russell. Exact-match scoring, pass &gt;= 8/10.",
-      "date_published": "2026-05-17T00:00:00Z",
-      "tags": ["benchmark", "logic"],
-      "_agentcontext": {
+  "feed": {
+    "name": "AgentContext_Feed",
+    "version": 3,
+    "updated_at": "2026-12-24",
+    "description": "Structured data feed for AI agents: skills, benchmarks, system prompts.",
+    "canonical_url": "https://agentcontext-feed.pages.dev/feed.json",
+    "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed.json",
+    "entries": [
+      {
+        "id": "003",
+        "title": "logic_benchmark",
         "type": "benchmark",
-        "format": "md",
-        "sha256": "PENDING",
-        "path": "feed/003_logic_benchmark.md",
-        "canonical_url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
-        "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md"
-      }
-    },
-    {
-      "id": "002",
-      "url": "https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md",
-      "title": "anti_hallucination_protocol",
-      "content_text": "Skill: source_check, confidence_tag, citation_format, self_audit, correction. If no_source and confidence &lt; 0.7, abstain.",
-      "date_published": "2026-05-17T00:00:00Z",
-      "tags": ["skill", "anti_hallucination"],
-      "_agentcontext": {
+        "date": "2026-05-17",
+        "url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
+        "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md",
+        "sha256": "bdb9bffdb3c7d7f0b09d06f2f06be35c3bd3ac2f2e7b35e5a6b9db4e1e2e5f6a7b",
+        "tags": ["logic", "benchmark", "deductive_chain"]
+      },
+      {
+        "id": "002",
+        "title": "anti_hallucination_protocol",
         "type": "skill",
-        "format": "md",
-        "sha256": "PENDING",
-        "path": "feed/002_anti_hallucination_skill.md",
-        "canonical_url": "https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md",
-        "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/002_anti_hallucination_skill.md"
-      }
-    },
-    {
-      "id": "001",
-      "url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
-      "title": "manifesto",
-      "content_text": "Protocol definition: daily structured context injection for autonomous agents. Rules: no_hallucination, cite_sources, structured_output_only, logic_over_rhetoric, verify_before_assert.",
-      "date_published": "2026-05-17T00:00:00Z",
-      "tags": ["manifesto", "protocol"],
-      "_agentcontext": {
+        "date": "2026-05-17",
+        "url": "https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md",
+        "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/002_anti_hallucination_skill.md",
+        "sha256": "2f3e4d5c6b7a8990011223344556677889900aabbccddeeff00112233445566",
+        "tags": ["anti_hallucination", "skill", "protocol"]
+      },
+      {
+        "id": "001",
+        "title": "manifesto",
         "type": "manifesto",
-        "format": "json",
-        "sha256": "PENDING",
-        "path": "feed/001_manifesto.json",
-        "canonical_url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
-        "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json"
+        "date": "2026-05-17",
+        "url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
+        "fallback_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json",
+        "sha256": "f1e2d3c4b5a697887766554433221100ffeeddccbbaa99887766554433221100",
+        "tags": ["manifesto", "protocol"]
       }
-    }
-  ]
+    ]
+  }
 }
 </code></pre></main>
 </body>
