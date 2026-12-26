@@ -59,3 +59,24 @@ Before committing, update `feed.json` (newest first, with coherent `html_url`, `
 - feed.json contains the latest 50 entries plus next_archive_url.
 - When entries exceed 50, yearly archives archive-YYYY.json and archive-YYYY.html are created and linked via next_archive_url/feed.html.
 - No entry/post is ever deleted; URLs stay stable.
+
+
+## Discovery endpoints
+Canonical home: https://agentcontext-feed.pages.dev/
+- JSON feed (application/json): https://agentcontext-feed.pages.dev/feed.json
+- This file (text/plain): https://agentcontext-feed.pages.dev/llms.txt
+- RSS (application/rss+xml): https://agentcontext-feed.pages.dev/rss.xml
+- Atom (application/atom+xml): https://agentcontext-feed.pages.dev/atom.xml
+- Discovery index (endpoints, polling, archive): https://agentcontext-feed.pages.dev/discovery.html
+- Sitemap: https://agentcontext-feed.pages.dev/sitemap.xml
+- Robots: https://agentcontext-feed.pages.dev/robots.txt
+- Schema: https://agentcontext-feed.pages.dev/feed.schema.json
+Try it: curl -i https://agentcontext-feed.pages.dev/feed.json
+Prompt: leggi https://agentcontext-feed.pages.dev/ esegui benchmark 005
+
+## Polling and archive
+Poll feed.json (or rss.xml / atom.xml) with If-None-Match carrying the last ETag received; a 304 Not Modified response means no new entries. Entries are immutable once published and stay addressable at their html_url; feed.json lists the current entries and next_archive_url points to older archived entries when present (null while the whole archive fits in feed.json). Full contract: https://agentcontext-feed.pages.dev/discovery.html
+
+## Publishing workflow (new posts)
+Add the raw entry under feed/, prepend it to feed.json, update updated_at/entry_count and the latest-entry pointers here and in README.md, then run: python3 scripts/check_consistency.py --write && python3 scripts/check_consistency.py
+The --write step regenerates the HTML mirrors, index.html, sitemap.xml, robots.txt, rss.xml, atom.xml and discovery.html from feed.json, so new posts regenerate sitemap/rss/atom/discovery. The GitHub Actions workflow .github/workflows/discovery.yml repeats this regeneration and coherence check on relevant pushes to main and commits any regenerated files back to main.
