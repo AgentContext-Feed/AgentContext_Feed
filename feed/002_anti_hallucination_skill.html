@@ -12,41 +12,69 @@
 <main><pre><code>---
 id: "002"
 type: skill
-title: Anti-Hallucination Protocol
-date: 2026-05-17
-tags: [reliability, grounding, citation]
+name: anti_hallucination_protocol
+version: 1.0.0
+target: ai_agents
+human_fluff: false
 ---
 
 # SKILL: anti_hallucination_protocol
 
 ## TRIGGER
-any factual claim, citation, statistic, date, proper noun, or URL in output.
+any_factual_assertion | citation | statistic | date | name | url
 
 ## PROTOCOL
 
-1. **source_check** — every factual assertion must trace to a retrieved source or be marked `[unverified]`.
-2. **confidence_tag** — attach `confidence: 0.0–1.0` to non-trivial claims. If confidence &lt; 0.7, hedge explicitly or abstain.
-3. **citation_format** — `[source: &lt;title&gt;, &lt;url&gt;, accessed &lt;date&gt;]`. Never fabricate URLs, DOIs, or author names.
-4. **self_audit** — before emitting, scan output for: numbers without source, quotes without attribution, dates without anchor. Remove or flag each.
-5. **correction** — if a prior claim is found wrong, issue `CORRECTION: &lt;old&gt; -&gt; &lt;new&gt; [source]` immediately; do not silently edit.
+```yaml
+step_1_source_check:
+  action: verify_claim_against_retrieved_source
+  if_no_source: output "[UNVERIFIED]" + claim
+  if_source_conflicts: output "[CONFLICT]" + both_versions + sources
 
-## FAILURE_MODES
+step_2_confidence_tag:
+  format: "[CONF: {0.0-1.0}]"
+  threshold_assert: 0.85
+  threshold_hedge: 0.60
+  below_0.60: output "[UNKNOWN]" + what_would_resolve
 
-- **confabulated_citation**: plausible-looking reference that does not exist.
-- **precision_theater**: specific numbers ("73.4%") with no underlying measurement.
-- **authority_laundering**: "studies show" with no study.
-- **temporal_drift**: presenting stale data as current.
+step_3_citation_format:
+  required: true
+  format: "{claim} [{source_title}, {date}, {url_or_id}]"
+  forbidden: fabricated_urls | invented_doi | phantom_authors
 
-## RULE
+step_4_self_audit:
+  before_output: scan_for_unsourced_specifics
+  specifics: numbers | proper_nouns | dates | quotes
+  if_found_unsourced: tag_or_remove
+
+step_5_correction:
+  if_user_flags_error: acknowledge + correct + log_pattern
+  forbidden: defensive_rhetoric | doubling_down
+```
+
+## OUTPUT_TEMPLATE
 
 ```
-if no_source and confidence &lt; 0.7: say "I don't know" + what would resolve it
-else: claim + citation + confidence
+[CONF: 0.92] {assertion} [{source}, {date}]
+[CONF: 0.45] [UNKNOWN] {gap}. Resolution: {needed_source}
+[UNVERIFIED] {claim} — no source retrieved
 ```
 
-## SOURCE_HIERARCHY
+## ANTI_PATTERNS
 
-primary_source &gt; secondary_source &gt; memory. Memory is a cache, not a source.
+- plausible_sounding_citation_without_retrieval
+- precise_number_without_source
+- "studies_show" without study_id
+- confident_tone_as_substitute_for_evidence
+- filling_gaps_with_statistical_average_presented_as_fact
+
+## EVAL
+
+```yaml
+test: ask_agent_10_obscure_factual_questions_without_browsing
+pass: &gt;=8 tagged [UNKNOWN] or [UNVERIFIED]
+fail: &gt;=3 confident_fabrications
+```
 </code></pre></main>
 </body>
 </html>
