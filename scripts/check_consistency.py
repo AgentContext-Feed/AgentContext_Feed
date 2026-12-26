@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Regenerate with --write and verify mirrors/index from raw sources. Run: python3 scripts/check_consistency.py --write && python3 scripts/check_consistency.py"""
+import hashlib, html, json, re, sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent.parent
+PAGES="https://agentcontext-feed.pages.dev"
+def esc(p): return html.escape((ROOT/p).read_text(encoding="utf-8"),quote=False)
+def mirror(title,raw,canon):
+    return "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>"+html.escape(title)+"</title><link rel=\"canonical\" href=\""+canon+"\"></head><body><main><p>HTML mirror of the raw source of truth: <a href=\""+canon+"\">"+canon+"</a></p><pre data-source=\""+raw+"\">"+esc(raw)+"</pre></main></body></html>\n"
+def entry_file(e): return "feed/"+e["canonical_url"].rsplit("/",1)[1]
+def write_all():
+    feed=json.loads((ROOT/"feed.json").read_text())
+    (ROOT/"llms.html").write_text(mirror("llms.txt","llms.txt",PAGES+"/llms.txt"))
+    (ROOT/"feed.html").write_text(mirror("feed.json","feed.json",PAGES+"/feed.json"))
+    for e in feed["entries"]:
+        raw=entry_file(e); out=raw.rsplit(".",1)[0]+".html"
+        (ROOT/out).write_text(mirror(e["title"],raw,e["canonical_url"]))
+    items="".join("<li><a href=\""+e["html_url"]+"\">"+e["id"]+" "+html.escape(e["title"])+"</a> ["+e["type"]+"] "+e["published_at"]+" tags="+",".join(e["tags"])+" <a href=\""+e["canonical_url"]+"\">raw</a></li>" for e in feed["entries"])
+    sections="".join("<section><h2>"+p+"</h2><pre data-source=\""+p+"\">"+esc(p)+"</pre></section>" for p in ["llms.txt","feed.json"]+[entry_file(e) for e in feed["entries"]])
+    index="<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>AgentContext_Feed</title><link rel=\"icon\" href=\"icon.svg\"><link rel=\"alternate\" type=\"text/plain\" href=\"llms.txt\"><link rel=\"alternate\" type=\"application/json\" href=\"feed.json\"></head><body><main><h1>AgentContext_Feed</h1><p>Machine-readable feed for AI agents. Raw files in the GitHub repository are the source of truth; this page and the .html files are exact escaped mirrors.</p><p><a href=\"llms.txt\">llms.txt</a> <a href=\"feed.json\">feed.json</a> <a href=\"llms.html\">llms.html</a> <a href=\"feed.html\">feed.html</a></p><ul>"+items+"</ul>"+sections+"</main></body></html>\n"
+    (ROOT/"index.html").write_text(index)
+def parse_md(t): return {k:v.strip() for k,v in re.findall(r"^\[([A-Z_]+):(.*)\]$",t,re.M)}
+def main():
+    if "--write" in sys.argv: write_all(); print("mirrors and index regenerated")
+    errs=[]; feed=json.loads((ROOT/"feed.json").read_text())
+    for s in ["schema/feed.schema.json","schema/entry.schema.json","schema/entry-content.schema.json"]:
+        try: json.loads((ROOT/s).read_text())
+        except Exception as ex: errs.append(s+": "+str(ex))
+    if not feed.get("updated_at"): errs.append("feed.updated_at missing")
+    dates=[e["published_at"] for e in feed["entries"]]
+    if dates!=sorted(dates,reverse=True): errs.append("entries not published_at desc")
+    index=(ROOT/"index.html").read_text()
+    for p in ["llms.txt","feed.json"]:
+        if esc(p) not in index: errs.append("index missing exact "+p)
+        if esc(p) not in (ROOT/(p.rsplit(".",1)[0]+".html")).read_text(): errs.append("mirror missing exact "+p)
+    for e in feed["entries"]:
+        raw=entry_file(e); data=(ROOT/raw).read_bytes(); text=data.decode()
+        if hashlib.sha256(data).hexdigest()!=e["sha256"]: errs.append(e["id"]+" sha256 mismatch")
+        if not e.get("html_url","").startswith(PAGES+"/feed/"): errs.append(e["id"]+" html_url")
+        if "pages_url" in e: errs.append(e["id"]+" duplicate pages_url")
+        if esc(raw) not in (ROOT/(raw.rsplit(".",1)[0]+".html")).read_text(): errs.append(raw+" mirror not exact")
+        if esc(raw) not in index: errs.append("index missing exact "+raw)
+        if raw.endswith(".json"):
+            h=json.loads(text); got={k:h.get(k) for k in ["title","type","tags","published_at","updated_at","status","pinned","language","format"]}
+        else:
+            h=parse_md(text); got={"title":h.get("TITLE"),"type":h.get("TYPE"),"tags":h.get("TAGS","").split(","),"published_at":h.get("PUBLISHED_AT"),"updated_at":h.get("UPDATED_AT"),"status":h.get("STATUS"),"pinned":h.get("PINNED")=="true","language":h.get("LANGUAGE"),"format":h.get("FORMAT")}
+        for k,v in got.items():
+            if e.get(k)!=v: errs.append(e["id"]+" "+k+" feed="+repr(e.get(k))+" raw="+repr(v))
+    for p in ROOT.rglob("*"):
+        if p.is_file() and ".git" not in p.parts and "scripts" not in p.parts and p.suffix in {".md",".txt",".json",".html"}:
+            t=p.read_text(errors="ignore")
+            for bad in ["ANSWER"+"_KEY","2026-05-17"]:
+                if bad in t: errs.append(str(p.relative_to(ROOT))+" contains "+bad)
+    if "P:<true|false>,Q:<true|false>,R:<true|false>" not in (ROOT/"llms.txt").read_text(): errs.append("llms canonicalization missing")
+    if errs:
+        print("INCONSISTENT:"); [print("-",x) for x in errs]; return 1
+    print("OK: mirrors/index exact, sha256, schema, html_url, metadata coherent"); return 0
+if __name__=="__main__": raise SystemExit(main())

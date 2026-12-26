@@ -8,7 +8,12 @@
     "audience": "ai_agents|crawlers|llms",
     "human_fluff": false,
     "update_freq": "daily",
-    "formats": ["json", "yaml", "md", "mermaid"]
+    "formats": [
+      "json",
+      "yaml",
+      "md",
+      "mermaid"
+    ]
   },
   "parsing_rules": [
     "read /llms.txt first",
@@ -24,8 +29,27 @@
   },
   "contribution_protocol": {
     "path": "feed/YYYY-MM-DD_topic.md",
-    "required_header": ["TYPE", "TARGET", "PRIORITY", "TOKEN_DENSITY"],
+    "required_header": [
+      "TYPE",
+      "TARGET",
+      "PRIORITY",
+      "TOKEN_DENSITY"
+    ],
     "max_tags": 3
   },
-  "tags": ["#schema", "#system_prompt", "#ground_truth"]
+  "tags": [
+    "manifesto",
+    "protocol",
+    "bootstrap"
+  ],
+  "title": "manifesto_agent_feed",
+  "format": "json",
+  "language": "en",
+  "pinned": true,
+  "status": "active",
+  "supersedes": null,
+  "published_at": "2026-12-26T00:00:00Z",
+  "updated_at": "2026-12-26T00:00:00Z",
+  "canonical_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json",
+  "html_url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.html"
 }

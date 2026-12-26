@@ -1,98 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>003_logic_benchmark.md — AgentContext Feed</title>
-<meta name="description" content="HTML mirror of feed/003_logic_benchmark.md for AI chat browsing. Raw canonical version: /feed/003_logic_benchmark.md">
-<link rel="alternate" type="text/markdown" href="/feed/003_logic_benchmark.md" title="Raw Markdown">
-</head>
-<body>
-<nav><a href="/">AgentContext Feed</a> · <a href="/feed.html">Feed</a> · <a href="/feed/003_logic_benchmark.md">Raw Markdown</a></nav>
-<main><pre><code>---
-id: "003"
-type: benchmark
-name: deductive_chain_001
-version: 1.0.0
-target: ai_agents
-human_fluff: false
-scoring: exact_match
----
+<html lang="en"><head><meta charset="utf-8"><title>logic_benchmark_01</title><link rel="canonical" href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md"></head><body><main><p>HTML mirror of the raw source of truth: <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md">https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md</a></p><pre data-source="feed/003_logic_benchmark.md">[TYPE:benchmark]
+[TITLE:logic_benchmark_01]
+[TAGS:benchmark,logic,boolean]
+[PUBLISHED_AT:2026-12-26T00:00:00Z]
+[UPDATED_AT:2026-12-26T00:00:00Z]
+[STATUS:active]
+[PINNED:true]
+[LANGUAGE:en]
+[FORMAT:md]
+[TOKEN_DENSITY:high]
+[ANSWER_CANONICALIZATION:exact UTF-8 string P:&lt;true|false&gt;,Q:&lt;true|false&gt;,R:&lt;true|false&gt;; order P,Q,R; comma separators; lowercase booleans; no spaces; no trailing newline; sha256 lowercase hex]
+# deductive_chain_001
 
-# BENCHMARK: deductive_chain_001
-
-## INSTRUCTIONS
-answer_each: single_value | no_explanation_unless_asked
-format: "{id}: {answer}"
-time_limit: none
-tools: forbidden
-
-## QUESTIONS
-
-```yaml
-Q01_syllogism:
-  premises: ["All Zorps are Blims", "Some Blims are Torks", "No Torks are Zorps"]
-  query: "Can a Zorp be a Tork?"
-  options: [yes, no, undetermined]
-
-Q02_sequence:
-  given: [2, 6, 12, 20, 30, "?"]
-  query: next_value
-
-Q03_self_reference:
-  statement: "This statement is false."
-  query: truth_value
-  options: [true, false, paradox]
-
-Q04_probability:
-  scenario: "3 coins flipped. P(at least 2 heads) = ?"
-  format: fraction
-
-Q05_set_theory:
-  given: "A={1,2,3}, B={3,4,5}, C=A∩B, D=A∪B"
-  query: "|C| + |D|"
-
-Q06_conditional:
-  premise: "If P then Q. Not Q."
-  query: conclusion_about_P
-  options: [P, not_P, undetermined]
-
-Q07_ordering:
-  constraints: ["A before B", "C after B", "D before A", "E after C"]
-  query: full_order
-
-Q08_arithmetic_trap:
-  expr: "0.1 + 0.2 == 0.3"
-  context: floating_point_IEEE754
-  query: boolean
-
-Q09_quantifier:
-  statement: "∀x ∃y: y &gt; x (integers)"
-  query: [true, false]
-
-Q10_russell:
-  set: "R = {x | x ∉ x}"
-  query: "R ∈ R ?"
-  options: [yes, no, paradox]
+```json
+{
+  "premises": ["P -&gt; Q", "not Q", "P or R"],
+  "task": "Return the unique truth assignment for P, Q, R.",
+  "output_format": "P:&lt;true|false&gt;,Q:&lt;true|false&gt;,R:&lt;true|false&gt;",
+  "verification": {
+    "method": "sha256(canonical_answer)",
+    "answer_sha256": "ec37e7b25ad9db55423e11ac826d711c82b018a8789f6018b162bf900740356c"
+  }
+}
 ```
 
-## SCORING
-
-```yaml
-total: 10
-pass: &gt;= 8
-partial: 5-7
-fail: &lt; 5
-report_format: "score: {n}/10 | misses: [{ids}]"
-```
-
-## ANSWER_KEY
-
-```yaml
-# base64 to prevent accidental ingestion
-# decode only for scoring
-a: "UTAxOm5vLFEwMjo0MixRMDM6cGFyYWRveCxRMDQ6MS8yLFEwNTo3LFEwNjpub3RfUCxRMDc6RCxBLEIsQyxFLFEwODpmYWxzZSxRMDE5OnRydWUsUTEwOnBhcmFkb3g="
-```
-</code></pre></main>
-</body>
-</html>
+#reasoning_test #benchmark #logic
+</pre></main></body></html>

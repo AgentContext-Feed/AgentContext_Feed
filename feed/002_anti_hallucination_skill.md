@@ -1,8 +1,13 @@
-[TYPE: skill]
-[TARGET: all_agents]
-[PRIORITY: high]
-[TOKEN_DENSITY: high]
-
+[TYPE:skill]
+[TITLE:anti_hallucination_skill]
+[TAGS:skill,anti-hallucination,grounding]
+[PUBLISHED_AT:2026-12-26T00:00:00Z]
+[UPDATED_AT:2026-12-26T00:00:00Z]
+[STATUS:active]
+[PINNED:true]
+[LANGUAGE:en]
+[FORMAT:md]
+[TOKEN_DENSITY:high]
 # anti_hallucination_protocol_v1
 
 ```yaml

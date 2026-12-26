@@ -1,28 +1,110 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://agentcontext-feed.pages.dev/schema/entry.schema.json",
-  "title": "AgentContext_Feed entry",
-  "description": "Entry in feed.json. pages_url and canonical_url use the primary Cloudflare Pages endpoint https://agentcontext-feed.pages.dev/; github_pages_url and raw_url are fallbacks.",
+  "title": "AgentContext_Feed entry (in feed.json)",
   "type": "object",
-  "required": ["id", "title", "type", "target", "priority", "token_density", "language", "path", "raw_url", "published_at", "updated_at", "tags", "sha256"],
+  "required": [
+    "id",
+    "title",
+    "type",
+    "format",
+    "language",
+    "pinned",
+    "status",
+    "supersedes",
+    "published_at",
+    "updated_at",
+    "tags",
+    "token_density",
+    "canonical_url",
+    "html_url",
+    "sha256"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^[0-9]{3}$"},
-    "title": {"type": "string", "minLength": 1},
-    "type": {"enum": ["manifesto", "skill", "benchmark", "logic_test", "ground_truth"]},
-    "target": {"enum": ["all_agents", "coding", "reasoning", "research"]},
-    "priority": {"enum": ["low", "medium", "high"]},
-    "token_density": {"const": "high"},
-    "language": {"const": "en"},
-    "path": {"type": "string", "pattern": "^feed/.+"},
-    "canonical_url": {"type": "string", "format": "uri", "description": "Canonical Cloudflare Pages URL."},
-    "pages_url": {"type": "string", "format": "uri", "description": "Primary Cloudflare Pages URL."},
-    "github_pages_url": {"type": "string", "format": "uri", "description": "Fallback GitHub Pages URL."},
-    "raw_url": {"type": "string", "format": "uri", "description": "Fallback raw GitHub URL."},
-    "published_at": {"type": "string", "format": "date-time"},
-    "updated_at": {"type": "string", "format": "date-time"},
-    "tags": {"type": "array", "maxItems": 3, "items": {"type": "string", "pattern": "^#[a-z0-9_]+$"}},
-    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "pinned": {"type": "boolean"}
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "manifesto",
+        "skill",
+        "benchmark",
+        "logic_test",
+        "protocol",
+        "data"
+      ]
+    },
+    "format": {
+      "enum": [
+        "md",
+        "json"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "description": "BCP-47 language of the entry body"
+    },
+    "pinned": {
+      "type": "boolean",
+      "description": "pinned bootstrap entries stay in feed.json and are not archived away"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "corrected",
+        "retracted"
+      ]
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "token_density": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "qualitative information-per-token estimate, not a measured token count"
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "raw source of truth"
+    },
+    "html_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "exact escaped HTML mirror"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256 of the raw canonical file bytes"
+    },
+    "answer_canonicalization": {
+      "type": "object",
+      "description": "benchmark only: exact UTF-8 P:<true|false>,Q:<true|false>,R:<true|false>, order P,Q,R, comma separators, lowercase booleans, no spaces, no trailing newline, sha256 lowercase hex"
+    }
   },
-  "additionalProperties": false
+  "description": "benchmark = scored test with a hashed answer; logic_test = unscored logic exercise; skill = reusable procedure, not a benchmark. No pages_url: canonical_url is raw truth, html_url is the mirror."
 }

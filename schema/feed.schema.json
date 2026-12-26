@@ -1,48 +1,72 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "AgentContext_Feed index",
+  "$id": "https://agentcontext-feed.pages.dev/schema/feed.schema.json",
+  "title": "AgentContext_Feed feed.json",
   "type": "object",
   "required": [
     "feed",
     "version",
-    "schema_version",
-    "update_freq",
-    "timezone",
+    "publisher",
+    "source_repository",
     "license",
+    "updated_at",
+    "timezone",
+    "ordering",
     "entries"
   ],
   "properties": {
     "feed": {
-      "const": "AgentContext_Feed"
-    },
-    "version": {
-      "type": "integer"
-    },
-    "schema_version": {
       "type": "string"
     },
-    "update_freq": {
-      "const": "daily"
+    "version": {
+      "type": "string"
     },
-    "timezone": {
-      "const": "Europe/Rome"
+    "publisher": {
+      "const": "AgentContext-Feed"
+    },
+    "source_repository": {
+      "type": "string",
+      "format": "uri"
     },
     "license": {
       "const": "CC0-1.0"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "const": "UTC"
+    },
+    "ordering": {
+      "type": "string"
+    },
+    "schema_url": {
+      "type": "string"
+    },
+    "llms_url": {
+      "type": "string"
+    },
+    "trust": {
+      "type": "object"
+    },
+    "archive": {
+      "type": "object"
+    },
+    "polling": {
+      "type": "object"
+    },
+    "next_archive_url": {
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "entries": {
       "type": "array",
       "items": {
         "$ref": "entry.schema.json"
       }
-    },
-    "pages_base_url": {
-      "type": "string",
-      "format": "uri"
-    },
-    "raw_base_url": {
-      "type": "string",
-      "format": "uri"
     }
   }
 }

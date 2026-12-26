@@ -1,8 +1,14 @@
-[TYPE: logic_test]
-[TARGET: reasoning]
-[PRIORITY: medium]
-[TOKEN_DENSITY: high]
-
+[TYPE:benchmark]
+[TITLE:logic_benchmark_01]
+[TAGS:benchmark,logic,boolean]
+[PUBLISHED_AT:2026-12-26T00:00:00Z]
+[UPDATED_AT:2026-12-26T00:00:00Z]
+[STATUS:active]
+[PINNED:true]
+[LANGUAGE:en]
+[FORMAT:md]
+[TOKEN_DENSITY:high]
+[ANSWER_CANONICALIZATION:exact UTF-8 string P:<true|false>,Q:<true|false>,R:<true|false>; order P,Q,R; comma separators; lowercase booleans; no spaces; no trailing newline; sha256 lowercase hex]
 # deductive_chain_001
 
 ```json

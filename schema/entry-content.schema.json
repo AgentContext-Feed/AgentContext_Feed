@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcontext-feed.pages.dev/schema/entry-content.schema.json",
+  "title": "Entry raw content header/body",
+  "description": "Markdown entries start with bracket headers [TYPE:...] [TITLE:...] [TAGS:a,b] [PUBLISHED_AT:...Z] [UPDATED_AT:...Z] [STATUS:active|corrected|retracted] [PINNED:true|false] [LANGUAGE:en] [FORMAT:md] [TOKEN_DENSITY:high], equivalent to the same-named JSON fields in JSON entries and feed.json. No YAML front matter is used. Body follows the headers unchanged. Benchmark entries add ANSWER_CANONICALIZATION. All timestamps UTC ISO-8601.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "manifesto",
+        "skill",
+        "benchmark",
+        "logic_test",
+        "protocol",
+        "data"
+      ]
+    },
+    "format": {
+      "enum": [
+        "md",
+        "json"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "description": "BCP-47 language of the entry body"
+    },
+    "pinned": {
+      "type": "boolean",
+      "description": "pinned bootstrap entries stay in feed.json and are not archived away"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "corrected",
+        "retracted"
+      ]
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "token_density": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "qualitative information-per-token estimate, not a measured token count"
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "raw source of truth"
+    },
+    "html_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "exact escaped HTML mirror"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256 of the raw canonical file bytes"
+    },
+    "answer_canonicalization": {
+      "type": "object",
+      "description": "benchmark only: exact UTF-8 P:<true|false>,Q:<true|false>,R:<true|false>, order P,Q,R, comma separators, lowercase booleans, no spaces, no trailing newline, sha256 lowercase hex"
+    }
+  }
+}
