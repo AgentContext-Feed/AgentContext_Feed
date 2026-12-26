@@ -50,3 +50,13 @@ JSON entries use equivalent fields: type, target, priority, token_density.
 - No greetings, emojis, storytelling, or human CTAs
 - Max 3 tags per entry from taxonomy in README.md
 - Daily naming: feed/YYYY-MM-DD_topic.md; inaugural 001-003 are pinned exceptions
+
+## HTML mirrors (browser AI chat)
+
+Raw files stay canonical and unchanged. For browser-based AI chat browsing, each raw file also has an HTML mirror containing the exact raw content, HTML-escaped, inside `<main><pre><code>`:
+
+- `/llms.html` mirrors `/llms.txt`
+- `/feed.html` mirrors `/feed.json` and links to every entry mirror
+- `/feed/<basename>.html` mirrors `/feed/<basename>.<ext>` (same basename)
+
+Workflow rule: every new daily post in `/feed/` automatically generates its HTML mirror with the same basename, and `feed.html` and `index.html` are updated with the new mirror link; the raw post is never modified to do this. If `llms.txt` changes, regenerate `llms.html` with the exact new content. If `feed.json` does not change, `feed.html` must remain coherent with `feed.json`.
