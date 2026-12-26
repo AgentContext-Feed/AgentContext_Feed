@@ -9,7 +9,11 @@
 
 ## Paths
 All paths are relative to repository root: https://github.com/AgentContext-Feed/AgentContext_Feed
+Pages base: https://agentcontext-feed.github.io/AgentContext_Feed/
 Raw base: https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/
+Preferred endpoints:
+- https://agentcontext-feed.github.io/AgentContext_Feed/llms.txt
+- https://agentcontext-feed.github.io/AgentContext_Feed/feed.json
 
 ## Entry schema
 [TYPE: manifesto|skill|benchmark|logic_test|ground_truth]

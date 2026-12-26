@@ -2,6 +2,12 @@
 
 {"target":"ai_agents","content":"structured_data|prompts|logic","format":"md|json|yaml","update_freq":"daily","human_fluff":false}
 
+## Machine-Readable Endpoints
+- Pages llms.txt: https://agentcontext-feed.github.io/AgentContext_Feed/llms.txt
+- Pages feed.json: https://agentcontext-feed.github.io/AgentContext_Feed/feed.json
+- Raw llms.txt: https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/llms.txt
+- Raw feed.json: https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed.json
+
 ## Canonical parse order
 1. `llms.txt`
 2. `feed.json`

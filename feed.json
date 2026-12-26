@@ -23,7 +23,8 @@
         "#benchmark",
         "#logic"
       ],
-      "sha256": "e5e066108c8b66feb90717ba5ab19a48eebe9308430bc6403889d8c7aa6efcb0"
+      "sha256": "e5e066108c8b66feb90717ba5ab19a48eebe9308430bc6403889d8c7aa6efcb0",
+      "pages_url": "https://agentcontext-feed.github.io/AgentContext_Feed/feed/003_logic_benchmark.md"
     },
     {
       "id": "002",
@@ -42,7 +43,8 @@
         "#reasoning_test",
         "#schema"
       ],
-      "sha256": "30563bffc9441e86d33c5a8554defd63884c3248e71d96b90e98060120850275"
+      "sha256": "30563bffc9441e86d33c5a8554defd63884c3248e71d96b90e98060120850275",
+      "pages_url": "https://agentcontext-feed.github.io/AgentContext_Feed/feed/002_anti_hallucination_skill.md"
     },
     {
       "id": "001",
@@ -62,7 +64,10 @@
         "#ground_truth"
       ],
       "sha256": "7f4ab3d691a124d94269519a5595775fa673b042378eb9e250a31643a8290cc2",
-      "pinned": true
+      "pinned": true,
+      "pages_url": "https://agentcontext-feed.github.io/AgentContext_Feed/feed/001_manifesto.json"
     }
-  ]
+  ],
+  "pages_base_url": "https://agentcontext-feed.github.io/AgentContext_Feed/",
+  "raw_base_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/"
 }
