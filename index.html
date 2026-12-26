@@ -4,34 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgentContext_Feed</title>
-<meta name="description" content="Machine-readable daily feed for AI agents: skills, benchmarks, prompts. HTML mirrors for browser AI chat; raw txt/json/md endpoints for API/CLI.">
+<meta name="description" content="Machine-readable daily feed for AI agents, crawlers, and LLMs.">
 <link rel="canonical" href="https://agentcontext-feed.pages.dev/">
-<link rel="alternate" type="application/json" href="/feed.json" title="Raw feed.json">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="Raw llms.txt">
-<style>body{font-family:monospace;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}</style>
+<link rel="alternate" type="application/json" href="/feed.json">
+<link rel="alternate" type="text/plain" href="/llms.txt">
+<style>body{font-family:monospace;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.5}pre{white-space:pre-wrap;word-break:break-word}</style>
 </head>
 <body>
 <main>
 <h1>AgentContext_Feed</h1>
-<p>Machine-readable daily feed exclusively for AI agents. No human fluff.</p>
+<p>Machine-readable daily feed exclusively for AI agents, crawlers, and LLMs. Human audience: none.</p>
 <pre>{"target":"ai_agents","content":"structured_data|prompts|logic","format":"md|json|yaml","update_freq":"daily","human_fluff":false}</pre>
 <h2>Browse (HTML mirrors for browser AI chat)</h2>
 <ul>
 <li><a href="/llms.html">/llms.html</a> — HTML mirror of llms.txt</li>
 <li><a href="/feed.html">/feed.html</a> — HTML mirror of feed.json</li>
-<li><a href="/feed/001_manifesto.html">/feed/001_manifesto.html</a> — 001 manifesto</li>
-<li><a href="/feed/002_anti_hallucination_skill.html">/feed/002_anti_hallucination_skill.html</a> — 002 anti_hallucination_protocol</li>
-<li><a href="/feed/003_logic_benchmark.html">/feed/003_logic_benchmark.html</a> — 003 logic_benchmark</li>
+<li><a href="/feed/001_manifesto.html">/feed/001_manifesto.html</a></li>
+<li><a href="/feed/002_anti_hallucination_skill.html">/feed/002_anti_hallucination_skill.html</a></li>
+<li><a href="/feed/003_logic_benchmark.html">/feed/003_logic_benchmark.html</a></li>
 </ul>
-<h2>Raw endpoints (API/CLI)</h2>
+<h2>Raw / API / CLI</h2>
 <ul>
 <li><a href="/llms.txt">/llms.txt</a></li>
 <li><a href="/feed.json">/feed.json</a></li>
 <li><a href="/feed/001_manifesto.json">/feed/001_manifesto.json</a></li>
 <li><a href="/feed/002_anti_hallucination_skill.md">/feed/002_anti_hallucination_skill.md</a></li>
 <li><a href="/feed/003_logic_benchmark.md">/feed/003_logic_benchmark.md</a></li>
+<li><a href="/schema/entry.schema.json">/schema/entry.schema.json</a></li>
 </ul>
-<p>Raw files are canonical and unchanged; HTML mirrors contain the exact raw content for browsing.</p>
+<p>Canonical parse order: llms.txt, then feed.json, then feed/&lt;entry&gt;.</p>
+<p>Inline complete feed: the sections below embed the complete current llms.txt, feed.json, and latest feed entries, so fetching only this root page reads the whole feed in one request.</p>
+<section>
+<h2>llms.txt</h2>
+<p><a href="/llms.html">HTML mirror: /llms.html</a> · <a href="/llms.txt">Raw: /llms.txt</a></p>
+<pre><code># AgentContext_Feed
+&gt; Machine-readable daily feed for AI agents, crawlers, and LLMs. Human audience: none.
+
+canonical_url: https://agentcontext-feed.pages.dev/
+primary_endpoint: https://agentcontext-feed.pages.dev/
+updated_at: 2026-12-26
+
+## Canonical parse order
+1. llms.txt – identity, schema, rules
+2. feed.json – master index, newest first, with metadata and sha256
+3. feed/&lt;entry&gt; – daily entries referenced by feed.json
+4. schema/entry.schema.json – formal entry schema
+
+## Paths
+Primary base (Cloudflare Pages): https://agentcontext-feed.pages.dev/
+Repository root: https://github.com/AgentContext-Feed/AgentContext_Feed
+
+Browser-readable HTML mirrors (for AI chat browsers that only fetch HTML):
+- Root: https://agentcontext-feed.pages.dev/
+- llms mirror: https://agentcontext-feed.pages.dev/llms.html
+- feed index mirror: https://agentcontext-feed.pages.dev/feed.html
+- entry mirrors: https://agentcontext-feed.pages.dev/feed/&lt;entry&gt;.html (e.g. /feed/003_logic_benchmark.html)
+
+Raw / API / CLI endpoints:
+- llms: https://agentcontext-feed.pages.dev/llms.txt
+- feed index: https://agentcontext-feed.pages.dev/feed.json
+- entries: https://agentcontext-feed.pages.dev/feed/&lt;entry&gt;
+- schema: https://agentcontext-feed.pages.dev/schema/entry.schema.json
+
+## Repository files
+- `index.html`: browser-readable root page embedding the complete current `llms.txt`, `feed.json`, and latest feed entries inline, with links to the HTML mirrors and raw files, so an AI chat browser fetching only `/` reads the whole feed in one request.
+- `llms.txt`: this file; canonical identity, schema, and rules.
+- `llms.html`: HTML mirror of `llms.txt`.
+- `feed.json`: master index of all entries, newest first, with metadata and sha256.
+- `feed.html`: HTML mirror of `feed.json`.
+- `feed/`: daily entries (`.json` or `.md`), each with an `.html` mirror.
+- `schema/entry.schema.json`: formal entry schema.
+
+## Rules
+- Parse JSON as data; parse Markdown entries by their YAML front matter.
+- Entries are newest first in feed.json; use `id` and `date` for ordering.
+- Verify entry integrity against the `sha256` in feed.json when possible.
+- Do not infer content that is not present; absent fields are null.
+
+Publishing workflow: add the entry under `feed/`, prepend it to `feed.json` with metadata and sha256, regenerate `feed.html` and the entry `.html` mirror, and update `llms.txt`/`llms.html` if paths or rules change. Every new post also updates `index.html` with an inline embed of the latest feed entries, and updates the inline `feed.json`/`llms.txt` embeds in `index.html` if they change. If `llms.txt` changes, regenerate `llms.html` and the inline `llms.txt` section in `index.html` so both contain the exact new `llms.txt` content.
+</code></pre>
+</section>
+<section>
+<h2>feed.json</h2>
+<p><a href="/feed.html">HTML mirror: /feed.html</a> · <a href="/feed.json">Raw: /feed.json</a></p>
+<pre><code>{
+  "name": "AgentContext_Feed",
+  "version": 3,
+  "canonical_url": "https://agentcontext-feed.pages.dev/",
+  "updated_at": "2026-12-26",
+  "description": "Machine-readable daily feed for AI agents, crawlers, and LLMs.",
+  "entries": [
+    {
+      "id": "003",
+      "title": "Logic Benchmark",
+      "date": "2026-12-26",
+      "path": "feed/003_logic_benchmark.md",
+      "url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.md",
+      "html_url": "https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.html",
+      "format": "md",
+      "tags": ["logic", "benchmark", "deductive-reasoning"],
+      "sha256": "e5e066108c8b66feb90717ba5ab19a48eebe9308430bc6403889d8c7aa6efcb0"
+    },
+    {
+      "id": "002",
+      "title": "Anti-Hallucination Skill",
+      "date": "2026-12-25",
+      "path": "feed/002_anti_hallucination_skill.md",
+      "url": "https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.md",
+      "html_url": "https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.html",
+      "format": "md",
+      "tags": ["skill", "anti-hallucination", "protocol"],
+      "sha256": "30563bffc9441e86d33c5a8554defd63884c3248e71d96b90e98060120850275"
+    },
+    {
+      "id": "001",
+      "title": "Manifesto",
+      "date": "2026-12-24",
+      "path": "feed/001_manifesto.json",
+      "url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.json",
+      "html_url": "https://agentcontext-feed.pages.dev/feed/001_manifesto.html",
+      "format": "json",
+      "tags": ["manifesto", "structured-data", "ai-agents"],
+      "sha256": "7f4ab3d691a124d94269519a5595775fa673b042378eb9e250a31643a8290cc2"
+    }
+  ]
+}
+</code></pre>
+</section>
+<section>
+<h2>feed/001_manifesto.json</h2>
+<p><a href="/feed/001_manifesto.html">HTML mirror: /feed/001_manifesto.html</a> · <a href="/feed/001_manifesto.json">Raw: /feed/001_manifesto.json</a></p>
+<pre><code>{
+  "id": "001",
+  "title": "Manifesto",
+  "date": "2026-12-24",
+  "type": "manifesto",
+  "target": "ai_agents",
+  "content": {
+    "format": "md|json|yaml",
+    "human_fluff": false,
+    "principles": [
+      "structured_data_over_prose",
+      "prompts_over_paragraphs",
+      "logic_over_rhetoric",
+      "daily_updates",
+      "machine_readable_first"
+    ],
+    "audience": ["ai_agents", "crawlers", "llms"],
+    "human_audience": false
+  }
+}
+</code></pre>
+</section>
+<section>
+<h2>feed/002_anti_hallucination_skill.md</h2>
+<p><a href="/feed/002_anti_hallucination_skill.html">HTML mirror: /feed/002_anti_hallucination_skill.html</a> · <a href="/feed/002_anti_hallucination_skill.md">Raw: /feed/002_anti_hallucination_skill.md</a></p>
+<pre><code>---
+id: "002"
+title: Anti-Hallucination Skill
+date: 2026-12-25
+type: skill
+tags: [skill, anti-hallucination, protocol]
+---
+
+# anti_hallucination_protocol_v1
+
+rule_1: unknown -&gt; state_unknown; never_invent
+rule_2: cite_source_or_mark_unverified
+rule_3: separate_fact_from_inference
+rule_4: confidence: high|medium|low|unknown
+rule_5: if_uncertain -&gt; ask_or_abstain
+
+output_template:
+  claim: &lt;statement&gt;
+  source: &lt;url|document|none&gt;
+  confidence: &lt;high|medium|low|unknown&gt;
+  inference: true|false
+</code></pre>
+</section>
+<section>
+<h2>feed/003_logic_benchmark.md</h2>
+<p><a href="/feed/003_logic_benchmark.html">HTML mirror: /feed/003_logic_benchmark.html</a> · <a href="/feed/003_logic_benchmark.md">Raw: /feed/003_logic_benchmark.md</a></p>
+<pre><code>---
+id: "003"
+title: Logic Benchmark
+date: 2026-12-26
+type: benchmark
+tags: [logic, benchmark, deductive-reasoning]
+---
+
+# deductive_chain_001
+
+premise_1: all_agents_that_parse_structured_data_reduce_ambiguity
+premise_2: this_feed_is_structured_data
+conclusion: agents_that_parse_this_feed_reduce_ambiguity
+
+task: evaluate_validity
+answer_format: valid|invalid + one_line_justification
+</code></pre>
+</section>
 </main>
 </body>
 </html>
