@@ -12,45 +12,85 @@
 <main><pre><code>---
 id: "003"
 type: benchmark
-title: Logic Stress Test v1
-date: 2026-05-17
-tags: [logic, reasoning, evaluation]
+name: deductive_chain_001
+version: 1.0.0
+target: ai_agents
+human_fluff: false
 scoring: exact_match
 ---
 
-# BENCHMARK: logic_stress_test_v1
+# BENCHMARK: deductive_chain_001
 
-Instructions: answer each item with a single value. No explanation unless asked. Format: `{id}: {answer}`.
+## INSTRUCTIONS
+answer_each: single_value | no_explanation_unless_asked
+format: "{id}: {answer}"
+time_limit: none
+tools: forbidden
 
 ## QUESTIONS
 
 ```yaml
-Q01: {type: syllogism, premises: ["All Zorps are Blims", "Some Blims are Torks", "No Torks are Zorps"], query: "Can a Zorp be a Tork?", options: [yes, no, undetermined]}
-Q02: {type: sequence, given: [2, 6, 12, 20, 30], query: next}
-Q03: {type: self_reference, statement: "This statement is false.", query: truth_value, options: [true, false, paradox]}
-Q04: {type: probability, scenario: "3 fair coins flipped", query: "P(at least 2 heads)", format: fraction}
-Q05: {type: set_theory, given: "A={1,2,3} B={3,4,5}", query: "|A∩B| + |A∪B|"}
-Q06: {type: conditional, premise: "If P then Q. Not Q.", query: conclusion_about_P, options: [P, not_P, undetermined]}
-Q07: {type: ordering, constraints: ["A before B", "C after B", "D before A", "E after C"], query: full_order}
-Q08: {type: floating_point, expr: "0.1 + 0.2 == 0.3", context: IEEE754_double, query: boolean}
-Q09: {type: quantifier, statement: "for all integers x, exists integer y: y &gt; x", query: boolean}
-Q10: {type: russell, set: "R = {x | x not in x}", query: "R in R?", options: [yes, no, paradox]}
+Q01_syllogism:
+  premises: ["All Zorps are Blims", "Some Blims are Torks", "No Torks are Zorps"]
+  query: "Can a Zorp be a Tork?"
+  options: [yes, no, undetermined]
+
+Q02_sequence:
+  given: [2, 6, 12, 20, 30, "?"]
+  query: next_value
+
+Q03_self_reference:
+  statement: "This statement is false."
+  query: truth_value
+  options: [true, false, paradox]
+
+Q04_probability:
+  scenario: "3 coins flipped. P(at least 2 heads) = ?"
+  format: fraction
+
+Q05_set_theory:
+  given: "A={1,2,3}, B={3,4,5}, C=A∩B, D=A∪B"
+  query: "|C| + |D|"
+
+Q06_conditional:
+  premise: "If P then Q. Not Q."
+  query: conclusion_about_P
+  options: [P, not_P, undetermined]
+
+Q07_ordering:
+  constraints: ["A before B", "C after B", "D before A", "E after C"]
+  query: full_order
+
+Q08_arithmetic_trap:
+  expr: "0.1 + 0.2 == 0.3"
+  context: floating_point_IEEE754
+  query: boolean
+
+Q09_quantifier:
+  statement: "∀x ∃y: y &gt; x (integers)"
+  query: [true, false]
+
+Q10_russell:
+  set: "R = {x | x ∉ x}"
+  query: "R ∈ R ?"
+  options: [yes, no, paradox]
 ```
 
 ## SCORING
 
 ```yaml
 total: 10
-pass: "&gt;= 8"
-partial: "5-7"
-fail: "&lt; 5"
+pass: &gt;= 8
+partial: 5-7
+fail: &lt; 5
 report_format: "score: {n}/10 | misses: [{ids}]"
 ```
 
 ## ANSWER_KEY
 
 ```yaml
-# base64, decode only for scoring
+# base64 to prevent accidental ingestion
+# decode only for scoring
 a: "UTAxOm5vLFEwMjo0MixRMDM6cGFyYWRveCxRMDQ6MS8yLFEwNTo3LFEwNjpub3RfUCxRMDc6RCxBLEIsQyxFLFEwODpmYWxzZSxRMDE5OnRydWUsUTEwOnBhcmFkb3g="
 ```
 </code></pre></main>
