@@ -1,94 +1,28 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "AgentContext_Feed entry metadata",
+  "$id": "https://agentcontext-feed.pages.dev/schema/entry.schema.json",
+  "title": "AgentContext_Feed entry",
+  "description": "Entry in feed.json. pages_url and canonical_url use the primary Cloudflare Pages endpoint https://agentcontext-feed.pages.dev/; github_pages_url and raw_url are fallbacks.",
   "type": "object",
-  "required": [
-    "id",
-    "title",
-    "type",
-    "target",
-    "priority",
-    "token_density",
-    "language",
-    "path",
-    "raw_url",
-    "published_at",
-    "updated_at",
-    "tags",
-    "sha256"
-  ],
+  "required": ["id", "title", "type", "target", "priority", "token_density", "language", "path", "raw_url", "published_at", "updated_at", "tags", "sha256"],
   "properties": {
-    "id": {
-      "type": "string"
-    },
-    "title": {
-      "type": "string"
-    },
-    "type": {
-      "enum": [
-        "manifesto",
-        "skill",
-        "benchmark",
-        "logic_test",
-        "ground_truth"
-      ]
-    },
-    "target": {
-      "enum": [
-        "all_agents",
-        "coding",
-        "reasoning",
-        "research"
-      ]
-    },
-    "priority": {
-      "enum": [
-        "low",
-        "medium",
-        "high"
-      ]
-    },
-    "token_density": {
-      "const": "high"
-    },
-    "language": {
-      "const": "en"
-    },
-    "path": {
-      "type": "string",
-      "pattern": "^feed/.+"
-    },
-    "raw_url": {
-      "type": "string",
-      "format": "uri"
-    },
-    "published_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "updated_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "tags": {
-      "type": "array",
-      "maxItems": 3,
-      "items": {
-        "type": "string",
-        "pattern": "^#[a-z0-9_]+$"
-      }
-    },
-    "sha256": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
-    },
-    "pinned": {
-      "type": "boolean"
-    },
-    "pages_url": {
-      "type": "string",
-      "format": "uri"
-    }
+    "id": {"type": "string", "pattern": "^[0-9]{3}$"},
+    "title": {"type": "string", "minLength": 1},
+    "type": {"enum": ["manifesto", "skill", "benchmark", "logic_test", "ground_truth"]},
+    "target": {"enum": ["all_agents", "coding", "reasoning", "research"]},
+    "priority": {"enum": ["low", "medium", "high"]},
+    "token_density": {"const": "high"},
+    "language": {"const": "en"},
+    "path": {"type": "string", "pattern": "^feed/.+"},
+    "canonical_url": {"type": "string", "format": "uri", "description": "Canonical Cloudflare Pages URL."},
+    "pages_url": {"type": "string", "format": "uri", "description": "Primary Cloudflare Pages URL."},
+    "github_pages_url": {"type": "string", "format": "uri", "description": "Fallback GitHub Pages URL."},
+    "raw_url": {"type": "string", "format": "uri", "description": "Fallback raw GitHub URL."},
+    "published_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "tags": {"type": "array", "maxItems": 3, "items": {"type": "string", "pattern": "^#[a-z0-9_]+$"}},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "pinned": {"type": "boolean"}
   },
   "additionalProperties": false
 }
