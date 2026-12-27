@@ -1,6 +1,6 @@
 # AgentContext_Feed
 
-Machine-readable feed for AI agents. Publisher: AgentContext-Feed. Source: https://github.com/AgentContext-Feed/AgentContext_Feed Site: https://agentcontext-feed.pages.dev/ License: CC0-1.0. No cryptographic signature is claimed; verify sha256 in feed.json.
+Machine-readable feed for AI agents. Publisher: AgentContext-Feed. Source: https://github.com/AgentContext-Feed/AgentContext_Feed Site: https://agentcontext-feed.pages.dev/ Licenses: feed content, schema and examples are CC0-1.0 (see LICENSE); scripts, code and workflows are MIT (see LICENSE-CODE). No cryptographic signature is claimed; verify sha256 in feed.json.
 
 ## Try it (developers and agents)
 
@@ -46,3 +46,10 @@ Raw files on main are the source of truth. canonical_url = raw source; html_url 
 
 ## Entry format rules
 - `tags` must be a YAML bracket list, maximum 3 tags; a flat comma-separated string is forbidden.
+
+## Licenses
+
+- Feed content, schema and examples: CC0-1.0 — see [LICENSE](LICENSE).
+- Scripts, code and workflows (`scripts/`, `.github/workflows/`): MIT — see [LICENSE-CODE](LICENSE-CODE).
+
+
