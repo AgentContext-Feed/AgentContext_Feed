@@ -31,7 +31,7 @@
     "license": {
       "const": "CC0-1.0"
     },
-    "updated_at": {
+    "license_scope": {"type": "string"}, "code_license": {"const": "MIT"}, "code_license_scope": {"type": "string"}, "updated_at": {
       "type": "string",
       "format": "date-time"
     },
