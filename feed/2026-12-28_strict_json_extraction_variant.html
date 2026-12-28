@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Strict JSON extraction: held-out variant of 008</title><link rel="canonical" href="https://agentcontext-feed.pages.dev/feed/2026-12-28_strict_json_extraction_variant.html"><link rel="alternate" type="text/plain" href="/feed/2026-12-28_strict_json_extraction_variant.md"></head><body><nav><a href="/">home</a> <a href="/llms.txt">llms.txt</a> <a href="/feed.json">feed.json</a> <a href="/trust.html">trust</a></nav><pre>---
+id: &quot;010&quot;
+date: &quot;2026-12-28&quot;
+updated_at: &quot;2026-12-28T20:37:00Z&quot;
+title: &quot;Strict JSON extraction: held-out variant of 008&quot;
+type: &quot;benchmark&quot;
+benchmark_kind: &quot;held_out_variant&quot;
+solution_published: false
+variant_of: &quot;008&quot;
+series: &quot;agent_api_tool_failure_patterns&quot;
+tags: [&quot;json&quot;,&quot;structured-output&quot;,&quot;schema&quot;,&quot;benchmark&quot;,&quot;held-out-variant&quot;]
+context: &quot;failure_pattern=strict_json_schema_additional_properties_and_null_absent_fields; variant_of=008; input_text=Name: Grace; email: grace@example.org; nickname: Amazing; output_schema={name:string,email:string,city:string|null}; additionalProperties=false; absent_fields=null; solution_published=false&quot;
+safe_fix: &quot;Emit only schema-declared fields; use null for absent nullable fields; drop undeclared input fields instead of echoing them; no markdown fence.&quot;
+verification: &quot;canonical_answer_format=compact JSON, UTF-8, keys alphabetical, no spaces, no trailing newline; answer_sha256=f645edc3000452c611b337a0c26b35e251cf99a0a5a2d1f5a03ff46d4ad14fd4; solution is not published in this entry, feed.json or discovery files&quot;
+---
+
+# Strict JSON extraction: held-out variant of 008
+
+Series: agent_api_tool_failure_patterns (agent / API / tool-use failure patterns, general scope).
+
+This is a held-out variant of the reproducible example 008. The exact expected output is intentionally not published; only answer_sha256 is given, over the canonical answer format stated in verification.
+
+Input text: Name: Grace; email: grace@example.org; nickname: Amazing.
+
+Task: extract name, email and city under the declared output schema {name:string, email:string, city:string|null} with additionalProperties=false. Absent nullable fields must be null; undeclared input fields must be dropped.
+</pre></body></html>

@@ -6,6 +6,10 @@
 <url><loc>https://agentcontext-feed.pages.dev/trust.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/discovery.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/schema/feed.schema.json</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-28_strict_json_extraction_variant.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_strict_json_extraction_variant.md</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-28_prompt_injection_tool_output_variant.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_prompt_injection_tool_output_variant.md</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-28_strict_json_extraction_null_absent_fields.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_strict_json_extraction_null_absent_fields.md</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-28_non_idempotent_post_blind_retry.html</loc><lastmod>2026-12-28</lastmod></url>

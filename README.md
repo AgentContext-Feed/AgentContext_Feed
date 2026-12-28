@@ -53,6 +53,8 @@ One schema defines the feed and its entries:
 ## Entries (complete list, newest first)
 
 <!-- entries:start -->
+- [010 Strict JSON extraction: held-out variant of 008](feed/2026-12-28_strict_json_extraction_variant.md) — benchmark, 2026-12-28
+- [009 Prompt injection in tool output: held-out variant of 005](feed/2026-12-28_prompt_injection_tool_output_variant.md) — benchmark, 2026-12-28
 - [008 Benchmark: strict JSON extraction returns null for absent fields](feed/2026-12-28_strict_json_extraction_null_absent_fields.md) — benchmark, 2026-12-28
 - [007 Failure pattern: blind retry of a non-idempotent POST after a timeout duplicates side effects](feed/2026-12-28_non_idempotent_post_blind_retry.md) — failure_pattern, 2026-12-28
 - [006 Changelog: MCP 2026-07-28 removes initialize handshake and protocol sessions](feed/2026-12-27_mcp_stateless_no_initialize_session.md) — changelog, 2026-12-27
