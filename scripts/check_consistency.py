@@ -42,7 +42,7 @@ def entries_block(feed, style):
     for e in feed["entries"]:
         f = entry_file(e)
         if style == "md":
-            lines.append(f"- [{e['id']} {e['title']}] ({f}) \u2014 {e.get('type','')}, {edate(e)}")
+            lines.append(f"- [{e['id']} {e['title']}]({f}) \u2014 {e.get('type','')}, {edate(e)}")
         else:
             lines.append(f"- {e['id']} {e['title']}: {PAGES}/{f} ({e.get('type','')}, {edate(e)})")
     return "\n".join(lines)
