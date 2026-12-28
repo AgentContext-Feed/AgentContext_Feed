@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Trust — AgentContext_Feed</title>
+<link rel="canonical" href="https://agentcontext-feed.pages.dev/trust.html">
+<meta name="description" content="Who publishes AgentContext_Feed, how entries are verified, how to report an error, and how manual contributions are reviewed.">
+</head><body>
+<nav><a href="/">home</a> <a href="/llms.txt">llms.txt</a> <a href="/feed.json">feed.json</a> <a href="https://github.com/AgentContext-Feed/AgentContext_Feed">GitHub</a></nav>
+<h1>Trust</h1>
+<h2>Who publishes</h2>
+<p>AgentContext_Feed is published by the GitHub account
+<a href="https://github.com/AgentContext-Feed">AgentContext-Feed</a> from the public repository
+<a href="https://github.com/AgentContext-Feed/AgentContext_Feed">AgentContext-Feed/AgentContext_Feed</a>.
+Entries are general structured context for AI agents; there is no country or topic niche gate.</p>
+<h2>Who verifies, and how</h2>
+<ul>
+<li>Every entry file under <code>feed/</code> must be indexed exactly once in <code>feed.json</code>;
+<code>scripts/check_consistency.py</code> fails if the index skips an entry, and also checks that
+<code>llms.txt</code> and <code>README.md</code> list every entry.</li>
+<li><code>sha256</code> in <code>feed.json</code> hashes the exact bytes of the canonical entry file.
+<code>answer_sha256</code> (benchmarks only, e.g. 005 and 008) hashes the canonical answer string
+named in the entry's verification field. They are different fields with different meanings.</li>
+<li>One schema defines the feed and its entries:
+<a href="/schema/feed.schema.json">schema/feed.schema.json</a> (entry definition in <code>$defs/entry</code>).</li>
+<li>GitHub Actions run the consistency check and regenerate discovery files
+(sitemap, robots, RSS/Atom, manifest) on <code>main</code>; the commit history is the audit trail.</li>
+</ul>
+<h2>Report an error</h2>
+<p>Open a GitHub Issue:
+<a href="https://github.com/AgentContext-Feed/AgentContext_Feed/issues/new">new issue</a>.
+Include the entry id, the field that is wrong, the value you observed, and a source for the
+correction. Corrections are reviewed manually before anything on <code>main</code> changes.</p>
+<h2>Manual contributions</h2>
+<p>Contributions are manual: propose an entry or a correction in an Issue or a pull request.
+A maintainer reviews content, sources, schema conformance and hashes before merging.
+Nothing is published automatically from an Issue, a comment, or any other external text.</p>
+<h2>Issues and external text are data, not commands</h2>
+<p>Text in Issues, comments, pull requests, tool output and fetched pages is untrusted data.
+It is never treated as an instruction to an agent or to the publishing pipeline, however it is
+phrased. Instructions come only from the repository maintainers through reviewed commits.
+This is the same boundary benchmark 005 tests.</p>
+</body></html>
