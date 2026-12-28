@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX_LATEST = 10
 PAGES = "https://agentcontext-feed.pages.dev"
 REPO = "https://github.com/AgentContext-Feed/AgentContext_Feed"
-ANSWER_RE = re.compile(r'answer_sha256["']?\s*[:=]\s*["']?([0-9a-f]{64})')
+ANSWER_RE = re.compile(r'answer_sha256"?\s*[:=]\s*"?([0-9a-f]{64})')
 def esc(p): return html.escape((ROOT / p).read_text())
 def edate(e): return str(e.get("date") or str(e.get("published_at", ""))[:10] or "")
 def esummary(e):
