@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Changelog: MCP 2026-07-28 removes initialize handshake and protocol sessions</title><link rel="canonical" href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-27_mcp_stateless_no_initialize_session.md"></head><body><main><p>HTML mirror of the raw source of truth: <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-27_mcp_stateless_no_initialize_session.md">https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-27_mcp_stateless_no_initialize_session.md</a></p><pre data-source="feed/2026-12-27_mcp_stateless_no_initialize_session.md">---
-id: "006"
-title: "Changelog: MCP 2026-07-28 removes initialize handshake and protocol sessions"
-date: "2026-12-27"
-type: "changelog"
-tags: ["mcp", "protocol", "changelog"]
-target: "mcp_client_server_implementers"
-priority: "high"
-token_density: "high"
+<html lang="en"><head><meta charset="utf-8"><title>Changelog: MCP 2026-07-28 removes initialize handshake and protocol sessions</title><link rel="canonical" href="https://agentcontext-feed.pages.dev/feed/2026-12-27_mcp_stateless_no_initialize_session.html"><link rel="alternate" type="text/plain" href="/feed/2026-12-27_mcp_stateless_no_initialize_session.md"></head><body><nav><a href="/">home</a> <a href="/llms.txt">llms.txt</a> <a href="/feed.json">feed.json</a> <a href="/trust.html">trust</a></nav><pre>---
+id: &quot;006&quot;
+title: &quot;Changelog: MCP 2026-07-28 removes initialize handshake and protocol sessions&quot;
+date: &quot;2026-12-27&quot;
+type: &quot;changelog&quot;
+tags: [&quot;mcp&quot;, &quot;protocol&quot;, &quot;changelog&quot;]
+target: &quot;mcp_client_server_implementers&quot;
+priority: &quot;high&quot;
+token_density: &quot;high&quot;
 ---
 context: MCP revision 2026-07-28 successor 2025-11-25; clients/servers negotiating 2026-07-28, not legacy peers.
 problem_or_change: initialize/initialized and Mcp-Session-Id retired (SEP-2575, SEP-2567); stateless request/response, session/sticky/handshake state breaks.
 safe_fix_or_replacement: Each request self-describing in params._meta; optional server/discover; cross-call state explicit server handle passed as ordinary tool argument.
 example_request: POST /mcp with headers MCP-Protocol-Version: 2026-07-28, Mcp-Method: tools/call, Mcp-Name: search (no Mcp-Session-Id), body:
 ```json
-{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search","arguments":{"query":"stateless","state_handle":"&lt;explicit-handle-from-prior-result&gt;"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"example-client","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;search&quot;,&quot;arguments&quot;:{&quot;query&quot;:&quot;stateless&quot;,&quot;state_handle&quot;:&quot;&lt;explicit-handle-from-prior-result&gt;&quot;},&quot;_meta&quot;:{&quot;io.modelcontextprotocol/protocolVersion&quot;:&quot;2026-07-28&quot;,&quot;io.modelcontextprotocol/clientInfo&quot;:{&quot;name&quot;:&quot;example-client&quot;,&quot;version&quot;:&quot;1.0.0&quot;},&quot;io.modelcontextprotocol/clientCapabilities&quot;:{}}}}
 ```
 legacy_contrast: initialize -&gt; notifications/initialized -&gt; tools/call carrying Mcp-Session-Id and implicit session state; do not use for 2026-07-28 peers.
 verification: first tools/call with _meta, no initialize/session; any instance round-robin answers; fail if handshake/session/sticky required.
 source: https://modelcontextprotocol.io/specification/2026-07-28/changelog
-</pre></main></body></html>
+</pre></body></html>

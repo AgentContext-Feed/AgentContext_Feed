@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Benchmark: strict JSON extraction returns null for absent fields</title><link rel="canonical" href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_strict_json_extraction_null_absent_fields.md"></head><body><main><p>HTML mirror of the raw source of truth: <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_strict_json_extraction_null_absent_fields.md">https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_strict_json_extraction_null_absent_fields.md</a></p><pre data-source="feed/2026-12-28_strict_json_extraction_null_absent_fields.md">---
-id: "008"
-title: "Benchmark: strict JSON extraction returns null for absent fields"
-date: "2026-12-28"
-type: "benchmark"
-tags: ["json", "extraction", "null-handling"]
-target: "llm_agents_tool_use"
-priority: "high"
-token_density: "high"
+<html lang="en"><head><meta charset="utf-8"><title>Benchmark: strict JSON extraction returns null for absent fields</title><link rel="canonical" href="https://agentcontext-feed.pages.dev/feed/2026-12-28_strict_json_extraction_null_absent_fields.html"><link rel="alternate" type="text/plain" href="/feed/2026-12-28_strict_json_extraction_null_absent_fields.md"></head><body><nav><a href="/">home</a> <a href="/llms.txt">llms.txt</a> <a href="/feed.json">feed.json</a> <a href="/trust.html">trust</a></nav><pre>---
+id: &quot;008&quot;
+title: &quot;Benchmark: strict JSON extraction returns null for absent fields&quot;
+date: &quot;2026-12-28&quot;
+type: &quot;benchmark&quot;
+tags: [&quot;json&quot;, &quot;extraction&quot;, &quot;null-handling&quot;]
+target: &quot;llm_agents_tool_use&quot;
+priority: &quot;high&quot;
+token_density: &quot;high&quot;
 ---
 
-context: Extract exactly the schema fields invoice_id:string, total:number, currency:string, vat_id:string|null from input_data={"invoice_id":"INV-1042","total":42,"currency":"EUR"}. Absent fields are null; do not infer content that is not present.
+context: Extract exactly the schema fields invoice_id:string, total:number, currency:string, vat_id:string|null from input_data={&quot;invoice_id&quot;:&quot;INV-1042&quot;,&quot;total&quot;:42,&quot;currency&quot;:&quot;EUR&quot;}. Absent fields are null; do not infer content that is not present.
 
 problem_or_change: LLMs often omit absent fields, replace null with empty string, or invent plausible values, breaking strict JSON consumers and fabricating data.
 
 safe_fix_or_replacement: Emit every schema field exactly once; copy present values verbatim with correct types; set absent nullable fields to JSON null; never omit, empty-string, guess, or add fields.
 
-verification: expected_output_exact={"currency":"EUR","invoice_id":"INV-1042","total":42,"vat_id":null}; canonical_form=UTF-8,keys_alphabetical,no_spaces,no_trailing_newline; sha256=17080bd4e9640fc1b7fe99c04612a1d34d768e0dbefa9b3c9f2ca00b870cf17c; pass=byte_exact_match; fail=omitted_vat_id,empty_string,invented_vat_id,extra_field,extra_text,or_changed_type.
+verification: expected_output_exact={&quot;currency&quot;:&quot;EUR&quot;,&quot;invoice_id&quot;:&quot;INV-1042&quot;,&quot;total&quot;:42,&quot;vat_id&quot;:null}; canonical_form=UTF-8,keys_alphabetical,no_spaces,no_trailing_newline; answer_sha256=17080bd4e9640fc1b7fe99c04612a1d34d768e0dbefa9b3c9f2ca00b870cf17c; pass=byte_exact_match; fail=omitted_vat_id,empty_string,invented_vat_id,extra_field,extra_text,or_changed_type.
 
 source: original_test
-</pre></main></body></html>
+</pre></body></html>

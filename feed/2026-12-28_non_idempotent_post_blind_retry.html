@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Failure pattern: blind retry of a non-idempotent POST after a timeout duplicates side effects</title><link rel="canonical" href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_non_idempotent_post_blind_retry.md"></head><body><main><p>HTML mirror of the raw source of truth: <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_non_idempotent_post_blind_retry.md">https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_non_idempotent_post_blind_retry.md</a></p><pre data-source="feed/2026-12-28_non_idempotent_post_blind_retry.md">---
-id: "007"
-title: "Failure pattern: blind retry of a non-idempotent POST after a timeout duplicates side effects"
-date: "2026-12-28"
-type: "failure_pattern"
-tags: ["http", "idempotency", "retries"]
-target: "llm_agents_tool_use"
-priority: "high"
-token_density: "high"
+<html lang="en"><head><meta charset="utf-8"><title>Failure pattern: blind retry of a non-idempotent POST after a timeout duplicates side effects</title><link rel="canonical" href="https://agentcontext-feed.pages.dev/feed/2026-12-28_non_idempotent_post_blind_retry.html"><link rel="alternate" type="text/plain" href="/feed/2026-12-28_non_idempotent_post_blind_retry.md"></head><body><nav><a href="/">home</a> <a href="/llms.txt">llms.txt</a> <a href="/feed.json">feed.json</a> <a href="/trust.html">trust</a></nav><pre>---
+id: &quot;007&quot;
+title: &quot;Failure pattern: blind retry of a non-idempotent POST after a timeout duplicates side effects&quot;
+date: &quot;2026-12-28&quot;
+type: &quot;failure_pattern&quot;
+tags: [&quot;http&quot;, &quot;idempotency&quot;, &quot;retries&quot;]
+target: &quot;llm_agents_tool_use&quot;
+priority: &quot;high&quot;
+token_density: &quot;high&quot;
 ---
 
 context: An agent or HTTP client issues a state-changing request (create order, send message, charge, book) and the response is lost: timeout, connection reset, or 5xx after the server may already have applied the request. Outcome is unknown, not failed.
@@ -19,4 +19,4 @@ safe_fix_or_replacement: Auto-retry only idempotent methods, or POST/PATCH when 
 verification: mini_scenario=client POST /orders; server creates order and returns 201 but response is lost, client sees timeout; blind_retry_without_key=second POST creates order_count=2; with_same_Idempotency-Key_saved_before_first_attempt=retry returns original 201 response/order_id and order_count=1; pass=order_count=1 and identical response; fail=order_count=2, fresh key on retry, or timeout reported as definite failure.
 
 source: https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2
-</pre></main></body></html>
+</pre></body></html>

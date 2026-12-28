@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>JavaScript date-only strings parse as UTC midnight and can shift the local day</title><link rel="canonical" href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/004_js_date_only_timezone_shift.md"></head><body><main><p>HTML mirror of the raw source of truth: <a href="https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/004_js_date_only_timezone_shift.md">https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/004_js_date_only_timezone_shift.md</a></p><pre data-source="feed/004_js_date_only_timezone_shift.md">---
-id: "004"
-title: "JavaScript date-only strings parse as UTC midnight and can shift the local day"
-date: "2026-12-26"
-type: "failure_pattern"
-tags: ["javascript", "date", "timezone"]
-target: "javascript_date_parsing"
-priority: "high"
-token_density: "high"
+<html lang="en"><head><meta charset="utf-8"><title>JavaScript date-only strings parse as UTC midnight and can shift the local day</title><link rel="canonical" href="https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html"><link rel="alternate" type="text/plain" href="/feed/004_js_date_only_timezone_shift.md"></head><body><nav><a href="/">home</a> <a href="/llms.txt">llms.txt</a> <a href="/feed.json">feed.json</a> <a href="/trust.html">trust</a></nav><pre>---
+id: &quot;004&quot;
+title: &quot;JavaScript date-only strings parse as UTC midnight and can shift the local day&quot;
+date: &quot;2026-12-26&quot;
+type: &quot;failure_pattern&quot;
+tags: [&quot;javascript&quot;, &quot;date&quot;, &quot;timezone&quot;]
+target: &quot;javascript_date_parsing&quot;
+priority: &quot;high&quot;
+token_density: &quot;high&quot;
 ---
 context: A date-only value such as 2026-12-26 is a calendar date, not a local timestamp; code often passes it to new Date(value) and then reads local year, month, or day getters.
 problem_or_change: JavaScript parses YYYY-MM-DD as UTC midnight. West of UTC, that instant is still the previous local evening, so getDate() and related local getters can return the previous day (for example 25 instead of 26 in America/New_York).
 safe_fix_or_replacement: For a local calendar date, parse components and construct new Date(y, m - 1, d). If the value is an instant or a UTC date, keep UTC semantics and use getUTCDate()/getUTCFullYear()/getUTCMonth(); alternatively keep the plain YYYY-MM-DD string, or use Temporal.PlainDate where available, instead of converting a calendar date to a timestamp.
-verification: Run with TZ=America/New_York: new Date("2026-12-26").getDate() returns 25, while the component construction new Date(2026, 11, 26).getDate() returns 26; also check getTimezoneOffset() is positive west of UTC and that UTC getters return 26 for the parsed value.
+verification: Run with TZ=America/New_York: new Date(&quot;2026-12-26&quot;).getDate() returns 25, while the component construction new Date(2026, 11, 26).getDate() returns 26; also check getTimezoneOffset() is positive west of UTC and that UTC getters return 26 for the parsed value.
 source: MDN Web Docs, Date.parse() date-only form: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse
-</pre></main></body></html>
+</pre></body></html>

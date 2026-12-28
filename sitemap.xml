@@ -1,16 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://agentcontext-feed.pages.dev/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://agentcontext-feed.pages.dev/llms.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://agentcontext-feed.pages.dev/feed.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://agentcontext-feed.pages.dev/llms.txt</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://agentcontext-feed.pages.dev/feed.json</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://agentcontext-feed.pages.dev/trust.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/discovery.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://agentcontext-feed.pages.dev/schema/feed.schema.json</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-28_strict_json_extraction_null_absent_fields.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_strict_json_extraction_null_absent_fields.md</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-28_non_idempotent_post_blind_retry.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-27_mcp_stateless_no_initialize_session.html</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-26_prompt_injection_tool_output_boundary.html</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-28_non_idempotent_post_blind_retry.md</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-27_mcp_stateless_no_initialize_session.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-27_mcp_stateless_no_initialize_session.md</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-26_prompt_injection_tool_output_boundary.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-26_prompt_injection_tool_output_boundary.md</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/004_js_date_only_timezone_shift.md</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/003_logic_benchmark.md</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/feed/002_anti_hallucination_skill.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/002_anti_hallucination_skill.md</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/feed/001_manifesto.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://agentcontext-feed.pages.dev/schema.json</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/001_manifesto.json</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>

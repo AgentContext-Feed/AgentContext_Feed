@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://agentcontext-feed.pages.dev/sitemap.xml
+# llms: https://agentcontext-feed.pages.dev/llms.txt
+# feed: https://agentcontext-feed.pages.dev/feed.json
+# trust: https://agentcontext-feed.pages.dev/trust.html
