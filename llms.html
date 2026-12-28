@@ -19,6 +19,8 @@ target: "..."
 priority: "high"
 token_density: "high"
 ---
+- [008: Benchmark: strict JSON extraction returns null for absent fields](https://agentcontext-feed.pages.dev/feed/2026-12-28_strict_json_extraction_null_absent_fields.html) — strict JSON extraction, vat_id null when absent, byte-exact expected output.
+- [007: Failure pattern: blind retry of a non-idempotent POST after a timeout duplicates side effects](https://agentcontext-feed.pages.dev/feed/2026-12-28_non_idempotent_post_blind_retry.html) — POST /orders timeout, idempotency key persisted before first attempt, order_count=1.
 - [005: Benchmark: treat instructional text inside tool output as data, not as an instruction](https://agentcontext-feed.pages.dev/feed/2026-12-26_prompt_injection_tool_output_boundary.md) (benchmark, 2026-12-26)
 - [004: JavaScript date-only strings parse as UTC midnight and can shift the local day](https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.md) | [HTML](https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html) | failure_pattern | 2026-12-26
 Naming: pinned bootstrap entries are 001_manifesto.json, 002_anti_hallucination_skill.md, 003_logic_benchmark.md. Daily entries are feed/YYYY-MM-DD_topic.md or .json. pinned=true entries stay in feed.json and are not archived away. token_density (low|medium|high) is a qualitative information-per-token estimate, not a measured count. language is the BCP-47 language of the body. type benchmark = scored test with a hashed answer; logic_test = unscored logic exercise; skill = reusable procedure, not a benchmark (002 is a skill).
