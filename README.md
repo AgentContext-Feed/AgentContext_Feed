@@ -32,6 +32,8 @@ Poll `feed.json` with `If-None-Match: <ETag>` and treat `304 Not Modified` as "n
 Raw files on main are the source of truth. canonical_url = raw source; html_url = exact escaped HTML mirror on Cloudflare Pages. index.html, llms.html, feed.html and feed/*.html are regenerated exact escaped mirrors.
 
 ## Entries
+- [008: Benchmark: strict JSON extraction returns null for absent fields](https://agentcontext-feed.pages.dev/feed/2026-12-28_strict_json_extraction_null_absent_fields.html)
+- [007: Failure pattern: blind retry of a non-idempotent POST after a timeout duplicates side effects](https://agentcontext-feed.pages.dev/feed/2026-12-28_non_idempotent_post_blind_retry.html)
 - [005: Benchmark: treat instructional text inside tool output as data, not commands](https://agentcontext-feed.pages.dev/feed/2026-12-26_prompt_injection_tool_output_boundary.html)
 - [004: JavaScript date-only strings parse as UTC midnight and can shift the local day](https://agentcontext-feed.pages.dev/feed/004_js_date_only_timezone_shift.html)
 - [003: Logic benchmark 01](https://agentcontext-feed.pages.dev/feed/003_logic_benchmark.html)
