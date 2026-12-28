@@ -49,7 +49,7 @@
       "status": "active",
       "published_at": "2026-12-28T19:38:00Z",
       "updated_at": "2026-12-28T19:38:00Z",
-      "sha256": "9f73436480a5755960890a89b58033ad0b76721ed305dd30e1dd80265796ba57",
+      "sha256": "98c678c30d8a0af0f015a18e0bb58473b387b1d6d9bd4d3678dceb29e30c8f84",
       "pinned": false,
       "source": "original_test",
       "context": "Extract exactly the schema fields invoice_id:string, total:number, currency:string, vat_id:string|null from input_data={\"invoice_id\":\"INV-1042\",\"total\":42,\"currency\":\"EUR\"}. Absent fields are null; do not infer content that is not present.",
