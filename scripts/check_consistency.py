@@ -136,6 +136,25 @@ def main():
     entry_props = schema.get("$defs", {}).get("entry", {}).get("properties", {})
     if "answer_sha256" not in entry_props or "sha256" not in entry_props:
         errors.append("schema $defs/entry must define sha256 and answer_sha256 separately")
+    if entry_props.get("injection_detected", {}).get("type") != "boolean": errors.append("schema must declare injection_detected:boolean (benchmark 005 output field)")
+    for prop in ("benchmark_kind", "solution_published", "variant_of", "series", "correction_reason", "changelog"):
+        if prop not in entry_props: errors.append(f"schema $defs/entry must declare {prop}")
+    by_id = {e["id"]: e for e in entries}
+    for bid in ("005", "008"):
+        e = by_id.get(bid, {})
+        if e.get("benchmark_kind") != "reproducible_example" or e.get("solution_published") is not True: errors.append(f"{bid} must be labelled reproducible_example with solution_published=true")
+        if not e.get("correction_reason") or not e.get("changelog"): errors.append(f"{bid} correction needs correction_reason and changelog")
+        if str(e.get("updated_at", "")) <= str(e.get("published_at", "")): errors.append(f"{bid} updated_at must be after published_at after its sha256 changed")
+    for vid, parent in (("009", "005"), ("010", "008")):
+        e = by_id.get(vid, {})
+        if e.get("benchmark_kind") != "held_out_variant" or e.get("solution_published") is not False or e.get("variant_of") != parent: errors.append(f"{vid} must be a held_out_variant of {parent} with solution_published=false")
+        if "expected_output_exact" in json.dumps(e): errors.append(f"{vid} feed entry must not publish expected_output_exact")
+        if e and "expected_output_exact" in (ROOT / entry_file(e)).read_text(): errors.append(f"{vid} entry file must not publish expected_output_exact; answer_sha256 only")
+    e005 = by_id.get("005", {})
+    if "injection_detected:boolean" not in str(e005.get("safe_fix_or_replacement", "")): errors.append("005 feed safe_fix must declare injection_detected:boolean")
+    if e005 and "injection_detected:boolean" not in (ROOT / entry_file(e005)).read_text(): errors.append("005 entry safe_fix must declare injection_detected:boolean")
+    for e in entries:
+        if e.get("type") == "benchmark" and e.get("series") != "agent_api_tool_failure_patterns": errors.append(f"{e['id']} benchmark must carry series=agent_api_tool_failure_patterns")
     stray = {"date", "type", "tags", "summary", "sha256", "answer_sha256", "canonical_url", "html_url"} & set(schema.get("properties", {}))
     if stray: errors.append(f"feed schema top level mixes entry fields: {sorted(stray)}")
     if not str(entry_schema.get("$ref", "")).endswith("feed.schema.json#/$defs/entry"):
