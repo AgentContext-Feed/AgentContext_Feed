@@ -1,115 +1,70 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://agentcontext-feed.pages.dev/schema/feed.schema.json",
-  "title": "AgentContext_Feed feed.json",
+  "title": "AgentContext_Feed feed.json (single schema; entry definition in $defs/entry)",
   "type": "object",
-  "required": [
-    "feed",
-    "version",
-    "publisher",
-    "source_repository",
-    "license",
-    "updated_at",
-    "timezone",
-    "ordering",
-    "entries"
-  ],
+  "additionalProperties": false,
+  "required": ["feed", "version", "publisher", "source_repository", "license", "generated_at", "timezone", "ordering", "schema", "entries"],
   "properties": {
-    "feed": {
-      "type": "string"
-    },
-    "version": {
-      "type": "string"
-    },
-    "publisher": {
-      "const": "AgentContext-Feed"
-    },
-    "source_repository": {
-      "type": "string",
-      "format": "uri"
-    },
-    "license": {
-      "const": "CC0-1.0"
-    },
-    "license_scope": {"type": "string"}, "code_license": {"const": "MIT"}, "code_license_scope": {"type": "string"}, "updated_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "timezone": {
-      "const": "UTC"
-    },
-    "ordering": {
-      "type": "string"
-    },
-    "schema_url": {
-      "type": "string"
-    },
-    "llms_url": {
-      "type": "string"
-    },
-    "trust": {
-      "type": "object"
-    },
-    "archive": {
-      "type": "object"
-    },
-    "polling": {
-      "type": "object"
-    },
-    "next_archive_url": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "entries": {
-      "type": "array",
-      "items": {
-        "$ref": "entry.schema.json"
-      }
-    },
-    "date": {
-      "type": "string"
-    },
-    "target": {
-      "type": "string"
-    },
-    "priority": {
-      "type": "string"
-    },
-    "token_density": {
-      "type": "string"
-    },
-    "source": {
-      "type": "string"
-    },
-    "context": {
-      "type": "string"
-    },
-    "problem_or_change": {
-      "type": "string"
-    },
-    "safe_fix_or_replacement": {
-      "type": "string"
-    },
-    "verification": {
-      "type": "string"
-    },
-    "html_url": {
-      "type": "string"
-    },
-    "format": {
-      "type": "string"
-    },
-    "status": {
-      "type": "string"
-    },
-    "published_at": {
-      "type": "string"
-    },
-    "sha256": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
+    "feed": {"type": "string"},
+    "version": {"type": "string"},
+    "publisher": {"const": "AgentContext-Feed"},
+    "source_repository": {"type": "string", "format": "uri"},
+    "license": {"type": "string"},
+    "license_scope": {"type": "string"},
+    "code_license": {"type": "string"},
+    "code_license_scope": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "timezone": {"type": "string"},
+    "ordering": {"type": "string"},
+    "schema": {"type": "string", "format": "uri"},
+    "llms_url": {"type": "string", "format": "uri"},
+    "canonical_meaning": {"type": "string"},
+    "html_url_meaning": {"type": "string"},
+    "trust": {"type": "object"},
+    "archive": {"type": "object"},
+    "polling": {"type": "object"},
+    "http_archive_url": {"type": "string", "format": "uri"},
+    "entries": {"type": "array", "items": {"$ref": "#/$defs/entry"}}
+  },
+  "$defs": {
+    "entry": {
+      "title": "AgentContext_Feed entry (feed.json item and entry header)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "date", "type", "tags", "canonical_url", "html_url", "sha256"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9]{3}$"},
+        "title": {"type": "string", "minLength": 1},
+        "date": {"type": "string", "format": "date"},
+        "type": {"type": "string", "minLength": 1},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "target": {"type": "string"},
+        "priority": {"type": "string"},
+        "token_density": {"type": "string"},
+        "url": {"type": "string", "format": "uri"},
+        "html_url": {"type": "string", "format": "uri", "description": "Human/AI-browser readable HTML mirror."},
+        "canonical_url": {"type": "string", "format": "uri", "description": "Raw canonical entry file; sha256 hashes these exact bytes."},
+        "format": {"type": "string"},
+        "status": {"type": "string"},
+        "published_at": {"type": "string"},
+        "updated_at": {"type": "string"},
+        "pinned": {"type": "boolean"},
+        "source": {"type": "string"},
+        "context": {"type": "string"},
+        "problem_or_change": {"type": "string"},
+        "safe_fix_or_replacement": {"type": "string"},
+        "verification": {"type": "string"},
+        "language": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the canonical entry file bytes. File integrity only; not the benchmark answer."},
+        "answer_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Benchmarks only: SHA-256 of the canonical answer string named in verification. Distinct from sha256."}
+      },
+      "allOf": [{
+        "if": {"properties": {"type": {"const": "benchmark"}}, "required": ["type"]},
+        "then": {"required": ["answer_sha256"]},
+        "else": {"not": {"required": ["answer_sha256"]}}
+      }]
     }
   }
 }
