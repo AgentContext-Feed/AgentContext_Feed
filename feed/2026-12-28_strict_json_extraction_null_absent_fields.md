@@ -2,7 +2,13 @@
 id: "008"
 title: "Benchmark: strict JSON extraction returns null for absent fields"
 date: "2026-12-28"
+updated_at: "2026-12-28T20:35:00Z"
+correction_reason: "sha256 changed after labelling this a reproducible_example (solution published); held-out variant is 010"
+changelog: ["2026-12-28 correction: benchmark_kind=reproducible_example, solution_published=true; series=agent_api_tool_failure_patterns"]
 type: "benchmark"
+benchmark_kind: "reproducible_example"
+solution_published: true
+series: "agent_api_tool_failure_patterns"
 tags: ["json", "extraction", "null-handling"]
 target: "llm_agents_tool_use"
 priority: "high"
