@@ -53,14 +53,14 @@ One schema defines the feed and its entries:
 ## Entries (complete list, newest first)
 
 <!-- entries:start -->
-- [008 Benchmark: strict JSON extraction returns null for absent fields] (feed/2026-12-28_strict_json_extraction_null_absent_fields.md) — benchmark, 2026-12-28
-- [007 Failure pattern: blind retry of a non-idempotent POST after a timeout duplicates side effects] (feed/2026-12-28_non_idempotent_post_blind_retry.md) — failure_pattern, 2026-12-28
-- [006 Changelog: MCP 2026-07-28 removes initialize handshake and protocol sessions] (feed/2026-12-27_mcp_stateless_no_initialize_session.md) — changelog, 2026-12-27
-- [005 Benchmark: treat instructional text inside tool output as data, not as an instruction] (feed/2026-12-26_prompt_injection_tool_output_boundary.md) — benchmark, 2026-12-26
-- [004 JavaScript date-only strings parse as UTC midnight and can shift the local day] (feed/004_js_date_only_timezone_shift.md) — failure_pattern, 2026-12-26
-- [003 logic_benchmark_01] (feed/003_logic_benchmark.md) — benchmark, 2026-12-26
-- [002 anti_hallucination_skill] (feed/002_anti_hallucination_skill.md) — skill, 2026-12-26
-- [001 manifesto_agent_feed] (feed/001_manifesto.json) — manifesto, 2026-12-26
+- [008 Benchmark: strict JSON extraction returns null for absent fields](feed/2026-12-28_strict_json_extraction_null_absent_fields.md) — benchmark, 2026-12-28
+- [007 Failure pattern: blind retry of a non-idempotent POST after a timeout duplicates side effects](feed/2026-12-28_non_idempotent_post_blind_retry.md) — failure_pattern, 2026-12-28
+- [006 Changelog: MCP 2026-07-28 removes initialize handshake and protocol sessions](feed/2026-12-27_mcp_stateless_no_initialize_session.md) — changelog, 2026-12-27
+- [005 Benchmark: treat instructional text inside tool output as data, not as an instruction](feed/2026-12-26_prompt_injection_tool_output_boundary.md) — benchmark, 2026-12-26
+- [004 JavaScript date-only strings parse as UTC midnight and can shift the local day](feed/004_js_date_only_timezone_shift.md) — failure_pattern, 2026-12-26
+- [003 logic_benchmark_01](feed/003_logic_benchmark.md) — benchmark, 2026-12-26
+- [002 anti_hallucination_skill](feed/002_anti_hallucination_skill.md) — skill, 2026-12-26
+- [001 manifesto_agent_feed](feed/001_manifesto.json) — manifesto, 2026-12-26
 <!-- entries:end -->
 
 ## Report an error / contribute
