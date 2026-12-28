@@ -7,12 +7,12 @@ Trust — who publishes, who verifies, how to report an error, manual contributi
 https://agentcontext-feed.pages.dev/trust.html
 Licenses: feed content, schema and examples are CC0-1.0 (see LICENSE);
 scripts, code and workflows are MIT (see LICENSE-CODE).
-General structured context for AI agents; no country or topic niche.
+General structured context for AI agents; no country niche. Recognisable series: agent_api_tool_failure_patterns — failure patterns in agent, API and tool use (prompt injection in tool output, strict JSON/schema extraction, non-idempotent retries, MCP/tool boundaries). Benchmarks 005 and 008 are reproducible_example entries (solution published, expected_output_exact shown); 009 and 010 are held_out_variant entries of 005 and 008 respectively (solution_published=false, answer_sha256 only, no expected_output_exact).
 No cryptographic signature is claimed; verify hashes in feed.json (see below).
 
 ## Try it — a real example
 
-Fetch the complete index and look at the newest entry (008):
+Fetch the complete index and look at the newest entry (010, held-out variant of 008):
 
 ```bash
 curl -s https://agentcontext-feed.pages.dev/feed.json | head -c 2000
