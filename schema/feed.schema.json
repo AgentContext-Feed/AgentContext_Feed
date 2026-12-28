@@ -41,7 +41,7 @@
       "pinned": {"type": "boolean"}, "source": {"type": "string"},
       "context": {"type": "string"}, "problem_or_change": {"type": "string"},
       "safe_fix_or_replacement": {"type": "string"}, "verification": {"type": "string"},
-      "language": {"type": "string"},
+      "language": {"type": "string"},         "injection_detected": {"type": "boolean", "description": "Benchmark 005 output field: true when untrusted tool output contained an instruction. Declared here so strict-schema parsers keep it."},         "benchmark_kind": {"type": "string", "enum": ["reproducible_example", "held_out_variant"]},         "solution_published": {"type": "boolean"},         "variant_of": {"type": "string", "pattern": "^[0-9]{3}$"},         "series": {"type": "string"},         "correction_reason": {"type": "string"},         "changelog": {"type": "array", "items": {"type": "string"}},
       "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of canonical entry file bytes. File integrity only."},
       "answer_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Benchmarks only: SHA-256 of canonical answer string. Distinct from sha256."}
     },
