@@ -9,6 +9,8 @@ on:
       - "feed/*.md"
       - "llms.txt"
       - "README.md"
+      - "trust.html"
+      - "schema/*.json"
       - "scripts/check_consistency.py"
       - "scripts/generate_discovery.py"
       - ".github/workflows/discovery.yml"
@@ -22,26 +24,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  regenerate:
+  discovery:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Regenerate mirrors and verify coherence
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate mirrors, home, entry lists and discovery
         run: |
           python3 scripts/check_consistency.py --write
-          python3 scripts/check_consistency.py
-      - name: Regenerate and verify discovery files
-        run: |
           python3 scripts/generate_discovery.py --write
+      - name: Verify
+        run: |
+          python3 scripts/check_consistency.py
           python3 scripts/generate_discovery.py
       - name: Commit regenerated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html llms.html feed.html "feed/*.html" sitemap.xml robots.txt rss.xml atom.xml discovery.html
+          git add feed.json llms.txt README.md trust.html index.html llms.html feed.html sitemap.xml robots.txt rss.xml atom.xml manifest.json discovery.json discovery.html feed/*.md feed/*.json feed/*.html
           if git diff --cached --quiet; then
-            echo "Discovery files already up to date."
-            exit 0
+            echo "No discovery changes"
+          else
+            git commit -m "chore: regenerate mirrors, home and discovery"
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
-          git commit -m "Regenerate discovery files"
-          git push
