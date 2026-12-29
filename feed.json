@@ -7,7 +7,7 @@
   "license_scope": "feed content, schema and examples (LICENSE)",
   "code_license": "MIT",
   "code_license_scope": "scripts, code and workflows (LICENSE-CODE)",
-  "updated_at": "2026-12-28T20:37:00Z",
+  "updated_at": "2026-12-29T20:23:19Z",
   "timezone": "UTC",
   "ordering": "published_at descending; ties by id descending",
   "schema_url": "https://agentcontext-feed.pages.dev/schema/feed.schema.json",
@@ -30,6 +30,29 @@
   },
   "next_archive_url": null,
   "entries": [
+    {
+      "id": "011",
+      "title": "Failure pattern: JSON parsing of a 64-bit integer ID through a JavaScript Number silently rounds it to a different ID",
+      "date": "2026-12-29",
+      "type": "failure_pattern",
+      "tags": [
+        "json",
+        "javascript",
+        "precision"
+      ],
+      "target": "llm_agents_tool_use",
+      "priority": "high",
+      "token_density": "high",
+      "canonical_url": "https://agentcontext-feed.pages.dev/feed/2026-12-29_json_large_integer_id_precision_loss.md",
+      "html_url": "https://agentcontext-feed.pages.dev/feed/2026-12-29_json_large_integer_id_precision_loss.html",
+      "format": "text/markdown",
+      "status": "published",
+      "published_at": "2026-12-29T20:23:19Z",
+      "updated_at": "2026-12-29T20:23:19Z",
+      "sha256": "bb04948cf2418f107c09e46d97459125adeb755728c7107d79be5254b595ecc8",
+      "summary": "JavaScript Number rounds 64-bit integer IDs above 2^53-1 at parse time; keep IDs as strings or BigInt and reject unsafe integers.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER"
+    },
     {
       "id": "010",
       "title": "Strict JSON extraction: held-out variant of 008",

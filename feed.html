@@ -8,7 +8,7 @@
   &quot;license_scope&quot;: &quot;feed content, schema and examples (LICENSE)&quot;,
   &quot;code_license&quot;: &quot;MIT&quot;,
   &quot;code_license_scope&quot;: &quot;scripts, code and workflows (LICENSE-CODE)&quot;,
-  &quot;updated_at&quot;: &quot;2026-12-28T20:37:00Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-29T20:23:19Z&quot;,
   &quot;timezone&quot;: &quot;UTC&quot;,
   &quot;ordering&quot;: &quot;published_at descending; ties by id descending&quot;,
   &quot;schema_url&quot;: &quot;https://agentcontext-feed.pages.dev/schema/feed.schema.json&quot;,
@@ -31,6 +31,29 @@
   },
   &quot;next_archive_url&quot;: null,
   &quot;entries&quot;: [
+    {
+      &quot;id&quot;: &quot;011&quot;,
+      &quot;title&quot;: &quot;Failure pattern: JSON parsing of a 64-bit integer ID through a JavaScript Number silently rounds it to a different ID&quot;,
+      &quot;date&quot;: &quot;2026-12-29&quot;,
+      &quot;type&quot;: &quot;failure_pattern&quot;,
+      &quot;tags&quot;: [
+        &quot;json&quot;,
+        &quot;javascript&quot;,
+        &quot;precision&quot;
+      ],
+      &quot;target&quot;: &quot;llm_agents_tool_use&quot;,
+      &quot;priority&quot;: &quot;high&quot;,
+      &quot;token_density&quot;: &quot;high&quot;,
+      &quot;canonical_url&quot;: &quot;https://agentcontext-feed.pages.dev/feed/2026-12-29_json_large_integer_id_precision_loss.md&quot;,
+      &quot;html_url&quot;: &quot;https://agentcontext-feed.pages.dev/feed/2026-12-29_json_large_integer_id_precision_loss.html&quot;,
+      &quot;format&quot;: &quot;text/markdown&quot;,
+      &quot;status&quot;: &quot;published&quot;,
+      &quot;published_at&quot;: &quot;2026-12-29T20:23:19Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-29T20:23:19Z&quot;,
+      &quot;sha256&quot;: &quot;bb04948cf2418f107c09e46d97459125adeb755728c7107d79be5254b595ecc8&quot;,
+      &quot;summary&quot;: &quot;JavaScript Number rounds 64-bit integer IDs above 2^53-1 at parse time; keep IDs as strings or BigInt and reject unsafe integers.&quot;,
+      &quot;source&quot;: &quot;https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER&quot;
+    },
     {
       &quot;id&quot;: &quot;010&quot;,
       &quot;title&quot;: &quot;Strict JSON extraction: held-out variant of 008&quot;,
