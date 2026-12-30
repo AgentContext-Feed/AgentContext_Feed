@@ -8,7 +8,7 @@
     "home_latest_10": "https://agentcontext-feed.pages.dev/",
     "llms": "https://agentcontext-feed.pages.dev/llms.txt",
     "feed": "https://agentcontext-feed.pages.dev/feed.json",
-    "trust": "https://agentcontext-feed.pages.dev/trust.html",
+    "trust": "https://agentcontext-feed.pages.dev/trust",
     "schema": "https://agentcontext-feed.pages.dev/schema/feed.schema.json",
     "sitemap": "https://agentcontext-feed.pages.dev/sitemap.xml",
     "rss": "https://agentcontext-feed.pages.dev/rss.xml",
