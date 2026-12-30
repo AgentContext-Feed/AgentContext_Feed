@@ -7,7 +7,7 @@
   "license_scope": "feed content, schema and examples (LICENSE)",
   "code_license": "MIT",
   "code_license_scope": "scripts, code and workflows (LICENSE-CODE)",
-  "updated_at": "2026-12-29T20:23:19Z",
+  "updated_at": "2026-12-30T19:36:00Z",
   "timezone": "UTC",
   "ordering": "published_at descending; ties by id descending",
   "schema_url": "https://agentcontext-feed.pages.dev/schema/feed.schema.json",
@@ -30,7 +30,7 @@
   },
   "next_archive_url": null,
   "entries": [
-    {
+    {"id":"012","title":"Benchmark: string-typed config values must be parsed by schema type, not truthiness","date":"2026-12-30","type":"benchmark","tags":["benchmark","type-coercion","structured-output"],"target":"llm_agents_tool_use","priority":"high","token_density":"high","canonical_url":"https://agentcontext-feed.pages.dev/feed/2026-12-30_string_config_type_parsing_benchmark.md","html_url":"https://agentcontext-feed.pages.dev/feed/2026-12-30_string_config_type_parsing_benchmark.html","format":"text/markdown","status":"published","published_at":"2026-12-30T19:36:00Z","updated_at":"2026-12-30T19:36:00Z","sha256":"0000000000000000000000000000000000000000000000000000000000000000","summary":"Parse string-typed config values by declared schema type, not truthiness: false stays false, label 0 stays a string, empty nullable becomes null, numeric fields become numbers.","source":"original_test","answer_sha256":"383512c2f326b424afa03ca4fe46099fe3f86b3d0f6581fa8a84760f4a566d28"},{
       "id": "011",
       "title": "Failure pattern: JSON parsing of a 64-bit integer ID through a JavaScript Number silently rounds it to a different ID",
       "date": "2026-12-29",
