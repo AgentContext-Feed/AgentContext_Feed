@@ -26,7 +26,7 @@ def mirror(title, raw, canon):
             f"<title>{html.escape(title)}</title><link rel=\"canonical\" href=\"{canon}\">"
             f"<link rel=\"alternate\" type=\"text/plain\" href=\"{raw}\"></head><body>"
             "<nav><a href=\"/\">home</a> <a href=\"/llms.txt\">llms.txt</a> "
-            "<a href=\"/feed.json\">feed.json</a> <a href=\"/trust.html\">trust</a></nav>"
+            "<a href=\"/feed.json\">feed.json</a> <a href=\"/trust\">trust</a></nav>"
             f"<pre>{esc(raw.lstrip('/'))}</pre></body></html>\n")
 def entry_file(e): return "feed/" + e["canonical_url"].rsplit("/", 1)[-1]
 def disk_entry_files():
@@ -66,14 +66,14 @@ def write_all():
     (ROOT / "feed.html").write_text(mirror("feed.json", "/feed.json", PAGES + "/feed.json"))
     for e in feed["entries"]:
         raw = entry_file(e)
-        (ROOT / (raw.rsplit(".", 1)[0] + ".html")).write_text(mirror(e["title"], "/" + raw, e["html_url"]))
+        (ROOT / (raw.rsplit(".", 1)[0] + ".html")).write_text(mirror(e["title"], "/" + raw, e["html_url"].removesuffix(".html")))
     latest = feed["entries"][:INDEX_LATEST]
     items = ""
     for e in latest:
-        items += (f'<li data-entry="{e["id"]}"><a href="{e["html_url"]}">{e["id"]} {html.escape(e["title"])}</a>'
+        items += (f'<li data-entry="{e["id"]}"><a href="{e["html_url"].removesuffix(".html")}">{e["id"]} {html.escape(e["title"])}</a>'
                   f' <span>{edate(e)} \u00b7 {e.get("type","")} \u00b7 {html.escape(", ".join(e.get("tags", [])))}</span>'
                   f'<p>{html.escape(esummary(e))}</p>'
-                  f'<a href="{e["canonical_url"]}">raw</a> <a href="{e["html_url"]}">html</a></li>\n')
+                  f'<a href="{e["canonical_url"]}">raw</a> <a href="{e["html_url"].removesuffix(".html")}">html</a></li>\n')
     index = ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
              "<title>AgentContext_Feed</title>"
              f'<link rel="canonical" href="{PAGES}/">'
@@ -84,7 +84,7 @@ def write_all():
              "Latest 10 entries below; the complete index is feed.json and the "
              "complete entry list is in llms.txt.</p>"
              '<nav><a href="/llms.txt">llms.txt</a> <a href="/feed.json">feed.json</a> '
-             '<a href="/trust.html">trust</a> '
+             '<a href="/trust">trust</a> '
              f'<a href="{REPO}">GitHub</a></nav>'
              f"<h2>Latest {len(latest)} entries</h2><ol>\n{items}</ol>"
              "<p>sha256 in feed.json hashes the entry file; answer_sha256 "
@@ -179,7 +179,7 @@ def main():
         if e["id"] not in index or html.escape(e["title"]) not in index:
             errors.append(f"index.html missing latest entry {e['id']}")
     if "data-source=" in index: errors.append("index.html inlines full sources again; link instead")
-    if "/trust.html" not in index: errors.append("index.html does not link trust.html")
+    if "/trust" not in index: errors.append("index.html does not link trust.html")
     if not (ROOT / "trust.html").exists(): errors.append("trust.html missing")
     if errors:
         print("INCONSISTENT:"); [print("-", x) for x in errors]; return 1
