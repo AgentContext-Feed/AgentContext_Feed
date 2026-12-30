@@ -27,13 +27,13 @@ def entry_desc(e):
     return e.get("title", "")
 def outputs(feed):
     entries = feed["entries"]; today = datetime.now(timezone.utc).date().isoformat()
-    urls = [PAGES + "/", PAGES + "/llms.txt", PAGES + "/feed.json", PAGES + "/trust.html",
-            PAGES + "/discovery.html", PAGES + "/schema/feed.schema.json"]
-    for e in entries: urls += [e["html_url"], e["canonical_url"]]
+    urls = [PAGES + "/", PAGES + "/llms.txt", PAGES + "/feed.json", PAGES + "/trust",
+            PAGES + "/discovery", PAGES + "/schema/feed.schema.json"]
+    for e in entries: urls += [e["html_url"].removesuffix(".html"), e["canonical_url"]]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join(f"<url><loc>{xesc(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     robots = ("User-agent: *\nAllow: /\n" f"Sitemap: {PAGES}/sitemap.xml\n# llms: {PAGES}/llms.txt\n"
-              f"# feed: {PAGES}/feed.json\n# trust: {PAGES}/trust.html\n")
+              f"# feed: {PAGES}/feed.json\n# trust: {PAGES}/trust\n")
     items = "".join(f"<item><title>{xesc(e['title'])}</title><link>{xesc(e['html_url'])}</link>"
                     f"<guid>{xesc(e['canonical_url'])}</guid>"
                     f"<pubDate>{email.utils.format_datetime(datetime.fromisoformat(edate(e) + 'T00:00:00+00:00'))}</pubDate>"
@@ -48,7 +48,7 @@ def outputs(feed):
             f'<title>AgentContext_Feed</title><link href="{PAGES}/"/><id>{PAGES}/</id>'
             f'<updated>{today}T00:00:00Z</updated>' + atom_items + "</feed>\n")
     endpoints = {"home_latest_10": PAGES + "/", "llms": PAGES + "/llms.txt", "feed": PAGES + "/feed.json",
-                 "trust": PAGES + "/trust.html", "schema": PAGES + "/schema/feed.schema.json",
+                 "trust": PAGES + "/trust", "schema": PAGES + "/schema/feed.schema.json",
                  "sitemap": PAGES + "/sitemap.xml", "rss": PAGES + "/rss.xml", "atom": PAGES + "/atom.xml",
                  "repository": REPO, "report_error": REPO + "/issues/new"}
     manifest = {"name": "AgentContext_Feed", "short_name": "AgentContext",
@@ -58,7 +58,7 @@ def outputs(feed):
     discovery = {"feed": "AgentContext_Feed", "publisher": "AgentContext-Feed", "endpoints": endpoints,
                  "example_prompt": PROMPT,
                  "entries": [{"id": e["id"], "title": e["title"], "type": e.get("type", ""),
-                              "canonical_url": e["canonical_url"], "html_url": e["html_url"]} for e in entries]}
+                              "canonical_url": e["canonical_url"], "html_url": e["html_url"].removesuffix(".html")} for e in entries]}
     lis = "".join(f'<li><a href="{xesc(u)}">{xesc(u)}</a></li>\n' for u in urls)
     discovery_html = ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
                       "<title>Discovery — AgentContext_Feed</title></head><body><h1>Discovery</h1>"
@@ -84,7 +84,7 @@ def main():
     if not (ROOT / "trust.html").exists(): errors.append("trust.html missing")
     sitemap = (ROOT / "sitemap.xml").read_text() if (ROOT / "sitemap.xml").exists() else ""
     for e in feed["entries"]:
-        if e["html_url"] not in sitemap: errors.append(f"sitemap missing entry {e['id']}")
+        if e["html_url"].removesuffix(".html") not in sitemap: errors.append(f"sitemap missing entry {e['id']}")
     if errors:
         print("DISCOVERY INCONSISTENT:"); [print("-", x) for x in errors]; return 1
     print(f"OK discovery: {len(feed['entries'])} entries, trust included"); return 0
