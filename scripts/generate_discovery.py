@@ -34,14 +34,14 @@ def outputs(feed):
                + "".join(f"<url><loc>{xesc(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     robots = ("User-agent: *\nAllow: /\n" f"Sitemap: {PAGES}/sitemap.xml\n# llms: {PAGES}/llms.txt\n"
               f"# feed: {PAGES}/feed.json\n# trust: {PAGES}/trust\n")
-    items = "".join(f"<item><title>{xesc(e['title'])}</title><link>{xesc(e['html_url'])}</link>"
+    items = "".join(f"<item><title>{xesc(e['title'])}</title><link>{xesc(e['html_url'].removesuffix(".html"))}</link>"
                     f"<guid>{xesc(e['canonical_url'])}</guid>"
                     f"<pubDate>{email.utils.format_datetime(datetime.fromisoformat(edate(e) + 'T00:00:00+00:00'))}</pubDate>"
                     f"<description>{xesc(entry_desc(e))}</description></item>\n" for e in entries)
     rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
            f"<title>AgentContext_Feed</title><link>{PAGES}/</link>"
            "<description>Structured context entries for AI agents.</description>" + items + "</channel></rss>\n")
-    atom_items = "".join(f"<entry><title>{xesc(e['title'])}</title><link href=\"{xesc(e['html_url'])}\"/>"
+    atom_items = "".join(f"<entry><title>{xesc(e['title'])}</title><link href=\"{xesc(e['html_url'].removesuffix(".html"))}\"/>"
                          f"<id>{xesc(e['canonical_url'])}</id><updated>{edate(e)}T00:00:00Z</updated>"
                          f"<summary>{xesc(entry_desc(e))}</summary></entry>\n" for e in entries)
     atom = ('<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'
@@ -77,7 +77,7 @@ def main():
     for name in outs:
         p = ROOT / name
         if not p.exists(): errors.append(name + " missing")
-        elif name in ("sitemap.xml", "robots.txt", "discovery.html") and "trust.html" not in p.read_text():
+        elif name in ("sitemap.xml", "robots.txt", "discovery.html") and "/trust" not in p.read_text():
             errors.append(name + " does not mention trust.html")
     if "run benchmark 005" not in (ROOT / "README.md").read_text():
         errors.append("README real example must include: run benchmark 005")
