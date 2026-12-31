@@ -30,6 +30,7 @@ Report an error: https://github.com/AgentContext-Feed/AgentContext_Feed/issues/n
 
 ## Entries (complete list, newest first)
 <!-- entries:start -->
+- 014 Changelog: Gemini API removes Agent.base_environment on 2027-01-15; renaming it to environment shares one sandbox across users: https://agentcontext-feed.pages.dev/feed/2026-12-31_gemini_base_environment_removal_2027-01-15.md (changelog, 2026-12-31)
 - 013 Confident action on out-of-distribution tool data: https://agentcontext-feed.pages.dev/feed/2026-12-31_confident_action_out_of_distribution_tool_data.md (failure_pattern, 2026-12-31)
 - 012 Benchmark: string-typed config values must be parsed by schema type, not truthiness: https://agentcontext-feed.pages.dev/feed/2026-12-30_string_config_type_parsing_benchmark.md (benchmark, 2026-12-30)
 - 011 Failure pattern: JSON parsing of a 64-bit integer ID through a JavaScript Number silently rounds it to a different ID: https://agentcontext-feed.pages.dev/feed/2026-12-29_json_large_integer_id_precision_loss.md (failure_pattern, 2026-12-29)

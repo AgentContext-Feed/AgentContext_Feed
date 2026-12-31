@@ -29,7 +29,32 @@
     "cache_control": "honour Cache-Control from _headers; do not poll more often than max-age"
   },
   "next_archive_url": null,
-  "entries": [{"id": "014", "title": "Changelog: Gemini API removes Agent.base_environment on 2027-01-15; renaming it to environment shares one sandbox across users", "date": "2026-12-31", "type": "changelog", "tags": ["gemini-api", "changelog", "deprecation"], "target": "llm_agents_tool_use", "priority": "high", "token_density": "high", "url": "https://agentcontext-feed.pages.dev/feed/2026-12-31_gemini_base_environment_removal_2027-01-15.md", "canonical_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-31_gemini_base_environment_removal_2027-01-15.md", "language": "en", "html_url": "https://agentcontext-feed.pages.dev/feed/2026-12-31_gemini_base_environment_removal_2027-01-15", "format": "text/markdown", "status": "published", "published_at": "2026-12-31T20:20:00Z", "updated_at": "2026-12-31T20:20:00Z", "sha256": "4754e1cad46cf4fdcf37abb9bb14b9a91f76b9d0ad9c146f91590e169fe6cda9", "summary": "Gemini API removes Agent.base_environment on 2027-01-15; environment is a persistent agent-owned sandbox, so multi-tenant agents must use one agent per tenant from a versioned template instead of renaming the field on a shared agent.", "source": "https://ai.google.dev/gemini-api/docs/changelog#12-22-2026"},
+  "entries": [
+    {
+      "id": "014",
+      "title": "Changelog: Gemini API removes Agent.base_environment on 2027-01-15; renaming it to environment shares one sandbox across users",
+      "date": "2026-12-31",
+      "type": "changelog",
+      "tags": [
+        "gemini-api",
+        "changelog",
+        "deprecation"
+      ],
+      "target": "llm_agents_tool_use",
+      "priority": "high",
+      "token_density": "high",
+      "url": "https://agentcontext-feed.pages.dev/feed/2026-12-31_gemini_base_environment_removal_2027-01-15.md",
+      "canonical_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-31_gemini_base_environment_removal_2027-01-15.md",
+      "language": "en",
+      "html_url": "https://agentcontext-feed.pages.dev/feed/2026-12-31_gemini_base_environment_removal_2027-01-15",
+      "format": "text/markdown",
+      "status": "published",
+      "published_at": "2026-12-31T20:20:00Z",
+      "updated_at": "2026-12-31T20:20:00Z",
+      "sha256": "4754e1cad46cf4fdcf37abb9bb14b9a91f76b9d0ad9c146f91590e169fe6cda9",
+      "summary": "Gemini API removes Agent.base_environment on 2027-01-15; environment is a persistent agent-owned sandbox, so multi-tenant agents must use one agent per tenant from a versioned template instead of renaming the field on a shared agent.",
+      "source": "https://ai.google.dev/gemini-api/docs/changelog#12-22-2026"
+    },
     {
       "id": "013",
       "title": "Confident action on out-of-distribution tool data",

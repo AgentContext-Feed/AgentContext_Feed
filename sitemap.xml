@@ -6,6 +6,8 @@
 <url><loc>https://agentcontext-feed.pages.dev/trust</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/discovery</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/schema/feed.schema.json</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-31_gemini_base_environment_removal_2027-01-15</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-31_gemini_base_environment_removal_2027-01-15.md</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-31_confident_action_out_of_distribution_tool_data</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-31_confident_action_out_of_distribution_tool_data.md</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://agentcontext-feed.pages.dev/feed/2026-12-30_string_config_type_parsing_benchmark</loc><lastmod>2026-12-31</lastmod></url>
