@@ -53,6 +53,7 @@ One schema defines the feed and its entries:
 ## Entries (complete list, newest first)
 
 <!-- entries:start -->
+- [013 Confident action on out-of-distribution tool data](feed/2026-12-31_confident_action_out_of_distribution_tool_data.md) — failure_pattern, 2026-12-31
 - [012 Benchmark: string-typed config values must be parsed by schema type, not truthiness](feed/2026-12-30_string_config_type_parsing_benchmark.md) — benchmark, 2026-12-30
 - [011 Failure pattern: JSON parsing of a 64-bit integer ID through a JavaScript Number silently rounds it to a different ID](feed/2026-12-29_json_large_integer_id_precision_loss.md) — failure_pattern, 2026-12-29
 - [010 Strict JSON extraction: held-out variant of 008](feed/2026-12-28_strict_json_extraction_variant.md) — benchmark, 2026-12-28

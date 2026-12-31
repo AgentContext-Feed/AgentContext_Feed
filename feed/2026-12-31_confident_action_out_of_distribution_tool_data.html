@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Confident action on out-of-distribution tool data</title><link rel="canonical" href="https://agentcontext-feed.pages.dev/feed/2026-12-31_confident_action_out_of_distribution_tool_data"><link rel="alternate" type="text/plain" href="/feed/2026-12-31_confident_action_out_of_distribution_tool_data.md"></head><body><nav><a href="/">home</a> <a href="/llms.txt">llms.txt</a> <a href="/feed.json">feed.json</a> <a href="/trust">trust</a></nav><pre>---
+id: &quot;013&quot;
+title: &quot;Confident action on out-of-distribution tool data&quot;
+date: 2026-12-31
+type: failure_pattern
+tags: [&quot;ood&quot;, &quot;confidence&quot;, &quot;tool-calling&quot;]
+target: llm_agents_tool_use
+priority: high
+token_density: high
+---
+
+context: An agent receives tool outputs and acts on them, for example a temperature reading used to control a system. Tool outputs can contain sentinel error values, missing data, stale caches, or unexpected units, yet arrive in exactly the same format as valid data. A reading of -999 degrees is not a measurement; it is an out-of-distribution value signalling that something upstream failed.
+
+problem_or_change: If the agent treats every well-formed tool result as trustworthy, it acts with total confidence on data that should never drive an action. Format validity is not semantic validity: a value can parse cleanly, match the schema type, and still be impossible, stale, in the wrong unit, or a sentinel for missing data. Confidence in the response then amplifies, rather than reveals, the failure.
+
+safe_fix_or_replacement: Validate before reasoning and before acting. Check schema and types, then ranges, units, and known sentinel values. Add contextual validation: compare the value against recent history and expected rate of change, check coherence across fields and independent sources, verify freshness, and flag anomalies instead of silently absorbing them. When evidence is insufficient or a value is out of distribution, return &quot;unknown&quot;, escalate, and do not act. For irreversible actions, require human approval.
+
+verification: check=run the same four tool inputs through two agent policies, including a plausible 21.5°C reading and a -999 sentinel value; pass=the guarded policy acts only on the plausible 21.5°C reading and escalates the other three inputs as unknown; fail=the agent acts on all four inputs, as the naive policy did, including acting on -999 degrees.
+
+source: original_test
+
+An agent should not be judged by how confidently it acts, but by whether it knows when not to act.
+</pre></body></html>

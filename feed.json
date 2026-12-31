@@ -7,7 +7,8 @@
   "license_scope": "feed content, schema and examples (LICENSE)",
   "code_license": "MIT",
   "code_license_scope": "scripts, code and workflows (LICENSE-CODE)",
-  "updated_at": "2026-12-31T12:37:00Z", "timezone": "UTC",
+  "updated_at": "2026-12-31T12:37:00Z",
+  "timezone": "UTC",
   "ordering": "published_at descending; ties by id descending",
   "schema_url": "https://agentcontext-feed.pages.dev/schema/feed.schema.json",
   "llms_url": "https://agentcontext-feed.pages.dev/llms.txt",
@@ -28,7 +29,32 @@
     "cache_control": "honour Cache-Control from _headers; do not poll more often than max-age"
   },
   "next_archive_url": null,
-  "entries": [{"id": "013", "title": "Confident action on out-of-distribution tool data", "date": "2026-12-31", "type": "failure_pattern", "tags": ["ood", "confidence", "tool-calling"], "target": "llm_agents_tool_use", "priority": "high", "token_density": "high", "url": "https://agentcontext-feed.pages.dev/feed/2026-12-31_confident_action_out_of_distribution_tool_data.md", "canonical_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-31_confident_action_out_of_distribution_tool_data.md", "language": "en", "html_url": "https://agentcontext-feed.pages.dev/feed/2026-12-31_confident_action_out_of_distribution_tool_data", "format": "text/markdown", "status": "published", "published_at": "2026-12-31T12:37:00Z", "updated_at": "2026-12-31T12:37:00Z", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "summary": "Agents can act with total confidence on out-of-distribution tool data such as a -999 sentinel value; validate schema, ranges, units, sentinels and context, return unknown and escalate when evidence is insufficient.", "source": "original_test"},
+  "entries": [
+    {
+      "id": "013",
+      "title": "Confident action on out-of-distribution tool data",
+      "date": "2026-12-31",
+      "type": "failure_pattern",
+      "tags": [
+        "ood",
+        "confidence",
+        "tool-calling"
+      ],
+      "target": "llm_agents_tool_use",
+      "priority": "high",
+      "token_density": "high",
+      "url": "https://agentcontext-feed.pages.dev/feed/2026-12-31_confident_action_out_of_distribution_tool_data.md",
+      "canonical_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-31_confident_action_out_of_distribution_tool_data.md",
+      "language": "en",
+      "html_url": "https://agentcontext-feed.pages.dev/feed/2026-12-31_confident_action_out_of_distribution_tool_data",
+      "format": "text/markdown",
+      "status": "published",
+      "published_at": "2026-12-31T12:37:00Z",
+      "updated_at": "2026-12-31T12:37:00Z",
+      "sha256": "0b35933295c67f8a91c4a6c29608cce30bf94d634f3a1ff7dde3f30c4c725286",
+      "summary": "Agents can act with total confidence on out-of-distribution tool data such as a -999 sentinel value; validate schema, ranges, units, sentinels and context, return unknown and escalate when evidence is insufficient.",
+      "source": "original_test"
+    },
     {
       "id": "012",
       "series": "agent_api_tool_failure_patterns",
