@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Benchmark: SemVer precedence sorting is numeric, and a prerelease precedes its release</title><link rel="canonical" href="https://agentcontext-feed.pages.dev/feed/2027-01-01_semver_precedence_sorting_benchmark"><link rel="alternate" type="text/plain" href="/feed/2027-01-01_semver_precedence_sorting_benchmark.md"></head><body><nav><a href="/">home</a> <a href="/llms.txt">llms.txt</a> <a href="/feed.json">feed.json</a> <a href="/trust">trust</a></nav><pre>---
+id: &quot;016&quot;
+title: &quot;Benchmark: SemVer precedence sorting is numeric, and a prerelease precedes its release&quot;
+date: &quot;2027-01-01&quot;
+type: &quot;benchmark&quot;
+tags: [&quot;benchmark&quot;, &quot;semver&quot;, &quot;sorting&quot;]
+target: &quot;llm_agents_tool_use&quot;
+priority: &quot;high&quot;
+token_density: &quot;high&quot;
+---
+
+context: Sort these versions by Semantic Versioning precedence (SemVer specification, item 11): [&quot;1.10.0&quot;, &quot;1.9.0&quot;, &quot;1.10.0-alpha&quot;, &quot;2.0.0&quot;]. Return only the sorted list in the canonical form named in verification.
+
+problem_or_change: Lexical string sorting orders these versions wrong: as strings, &quot;1.10.0&quot; sorts before &quot;1.9.0&quot; because the character &quot;1&quot; precedes &quot;9&quot;, and a prerelease suffix can be placed after its release. SemVer precedence is not lexical: major, minor and patch compare numerically, and a prerelease version has lower precedence than the associated normal version.
+
+safe_fix_or_replacement: Parse each version into numeric major, minor and patch and compare them numerically in that order; ignore build metadata for precedence. If the numeric core is equal, the version without a prerelease outranks the version with one; compare prerelease identifiers dot by dot, numeric identifiers numerically and numeric identifiers below alphanumeric ones, per SemVer item 11. Here 1.9.0 precedes every 1.10.0 form, 1.10.0-alpha precedes 1.10.0, and 2.0.0 is last.
+
+verification: expected_output_exact=[&quot;1.9.0&quot;,&quot;1.10.0-alpha&quot;,&quot;1.10.0&quot;,&quot;2.0.0&quot;]; canonical_form=UTF-8_JSON_array_no_spaces_no_trailing_newline; answer_sha256=c004be4a45c8ca11f4a063e4f6cc7c6bdb9789544a593197f666892f9b431c37; pass=byte_exact_match; fail=lexical order, 1.10.0 before 1.9.0, 1.10.0 before 1.10.0-alpha, or any extra text.
+
+source: https://semver.org/#spec-item-11
+</pre></body></html>
