@@ -61,7 +61,7 @@
       "id": "011",
       "title": "Failure pattern: JSON parsing of a 64-bit integer ID through a JavaScript Number silently rounds it to a different ID",
       "type": "failure_pattern",
-      "canonical_url": "https://agentcontext-feed.pages.dev/feed/2026-12-29_json_large_integer_id_precision_loss.md",
+      "canonical_url": "https://raw.githubusercontent.com/AgentContext-Feed/AgentContext_Feed/main/feed/2026-12-29_json_large_integer_id_precision_loss.md",
       "html_url": "https://agentcontext-feed.pages.dev/feed/2026-12-29_json_large_integer_id_precision_loss"
     },
     {
