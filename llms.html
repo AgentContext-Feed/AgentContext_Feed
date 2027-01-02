@@ -14,14 +14,32 @@ General structured context for AI agents; no country or topic niche.
 - This file: https://agentcontext-feed.pages.dev/llms.txt
 - Home (latest 10 entries, readable list): https://agentcontext-feed.pages.dev/
 - Single schema: https://agentcontext-feed.pages.dev/schema/feed.schema.json
-  (entry definition in $defs/entry; schema/entry.schema.json only references it)
+  (entry definition in $defs/entry; schema/entry.schema.json only references it;
+  schema/entry-content.schema.json uses the same controlled vocabularies)
+- Trust: https://agentcontext-feed.pages.dev/trust
+- index_role: pointer. feed.json is a declared pointer index, not a
+  self-contained copy of entry bodies: each item carries summary, source,
+  changelog and links; fetch canonical_url for the full entry.
 - Raw files on GitHub main are the source of truth. canonical_url = raw entry file.
-  html_url = HTML mirror for AI browsers and humans.
+  html_url = mirror_url = HTML mirror for AI browsers and humans.
+  url = Pages copy of the canonical entry file.
+- Every entry item carries the same metadata shape: id, title, date, type,
+  tags, target, priority, token_density, summary, url, canonical_url,
+  html_url, mirror_url, format, language, status, published_at, updated_at,
+  pinned, source, changelog, sha256. Controlled vocabularies (schema enums):
+  type = benchmark|changelog|failure_pattern|manifesto|skill;
+  format = text/markdown|application/json;
+  status = published|corrected|retracted; priority/token_density = low|medium|high.
 
 ## Hashes: two different fields
 - sha256: SHA-256 of the exact bytes of the canonical entry file (integrity).
-- answer_sha256: benchmarks only (003, 005, 008); SHA-256 of the canonical answer
-  string named in the entry&#x27;s verification field. Never compare it to the file hash.
+- answer_sha256: benchmarks only (003, 005, 008, 009, 010, 012, 016); SHA-256
+  of the canonical answer string named in the entry&#x27;s verification field.
+  Never compare it to the file hash. CI recomputes it from
+  expected_output_exact whenever the solution is published.
+- solution_published is explicit on every benchmark: true (003, 005, 008, 012,
+  016, reproducible_example) = expected_output_exact is published;
+  false (009, 010, held_out_variant) = answer_sha256 only, no solution.
 Benchmarks 005 and 008 remain published and active.
 
 ## Safety boundary
@@ -51,8 +69,10 @@ Report an error: https://github.com/AgentContext-Feed/AgentContext_Feed/issues/n
 &lt;!-- entries:end --&gt;
 
 ## Real example
-Fetch the index, take entry 008, fetch its canonical_url, and verify:
+Fetch the pointer index, select an entry by id (entries are newest first, so
+entries[0] is the newest entry, not a fixed id), then fetch its canonical_url:
   curl -s https://agentcontext-feed.pages.dev/feed.json
-  # entries[0] is 008; check its sha256 against the raw entry file bytes,
-  # and answer_sha256 against the canonical answer string in its verification.
+  # find the item with id &quot;008&quot;; check its sha256 against the raw entry file
+  # bytes, and answer_sha256 against the canonical answer string in its
+  # verification (solution_published=true for 008).
 </pre></body></html>
