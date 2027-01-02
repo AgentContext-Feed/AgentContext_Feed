@@ -53,6 +53,7 @@ One schema defines the feed and its entries:
 ## Entries (complete list, newest first)
 
 <!-- entries:start -->
+- [017 Failure pattern: answering or acting on an unverified +5/64 claim instead of abstaining as unknown](feed/2027-01-02_abstention_missing_evidence_unverified_claim.md) — failure_pattern, 2027-01-02
 - [016 Benchmark: SemVer precedence sorting is numeric, and a prerelease precedes its release](feed/2027-01-01_semver_precedence_sorting_benchmark.md) — benchmark, 2027-01-01
 - [015 Failure pattern: simulated P/L presented as agent performance without mode, costs, leverage or drawdown](feed/2027-01-01_simulated_pl_presented_as_performance.md) — failure_pattern, 2027-01-01
 - [014 Changelog: Gemini API removes Agent.base_environment on 2027-01-15; renaming it to environment shares one sandbox across users](feed/2026-12-31_gemini_base_environment_removal_2027-01-15.md) — changelog, 2026-12-31
