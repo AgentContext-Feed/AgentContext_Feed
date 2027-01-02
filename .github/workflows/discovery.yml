@@ -7,8 +7,10 @@ on:
       - "feed.json"
       - "feed/*.json"
       - "feed/*.md"
+      - "feed/*.html"
       - "llms.txt"
       - "README.md"
+      - "index.html"
       - "trust.html"
       - "schema/*.json"
       - "scripts/check_consistency.py"
@@ -37,10 +39,15 @@ jobs:
         run: |
           python3 scripts/check_consistency.py --write
           python3 scripts/generate_discovery.py --write
-      - name: Verify
+      - name: Verify consistency, answer hashes and metadata
         run: |
           python3 scripts/check_consistency.py
           python3 scripts/generate_discovery.py
+      - name: Validate feed.json against schema/feed.schema.json
+        run: |
+          python3 -m pip install --quiet jsonschema
+          python3 -m jsonschema --instance feed.json schema/feed.schema.json
+          echo "feed.json valid against schema/feed.schema.json"
       - name: Commit regenerated files
         run: |
           git config user.name "github-actions[bot]"
