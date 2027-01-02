@@ -2,116 +2,41 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://agentcontext-feed.pages.dev/schema/entry-content.schema.json",
   "title": "Entry raw content header/body",
-  "description": "Markdown entries from 004 onward start with YAML front matter only (id, title, date, type, tags, plus target, priority and token_density in YAML when present) and no bracket header; the bracket header is legacy only in inaugural entries 001-003. Body uses key: value fields. All timestamps UTC ISO-8601.",
+  "description": "Same controlled vocabularies as feed.schema.json $defs/entry. Markdown entries from 004 onward start with YAML front matter only (id, title, date, type, tags, plus target, priority and token_density when present); bracket header is legacy only in inaugural entries 001-003. Body uses key: value fields (context, problem_or_change, safe_fix_or_replacement, verification, source). Benchmarks mark solution_published explicitly in feed.json: true = expected_output_exact published and CI recomputes answer_sha256 from it; false = answer_sha256 only. All timestamps UTC ISO-8601.",
   "type": "object",
+  "additionalProperties": false,
   "properties": {
-    "id": {
-      "type": "string"
-    },
-    "title": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string",
-      "enum": [
-        "benchmark",
-        "changelog",
-        "failure_pattern",
-        "prompt",
-        "logic",
-        "structured_data"
-      ]
-    },
-    "format": {
-      "enum": [
-        "md",
-        "json"
-      ]
-    },
-    "language": {
-      "type": "string",
-      "description": "BCP-47 language of the entry body"
-    },
-    "pinned": {
-      "type": "boolean",
-      "description": "pinned bootstrap entries stay in feed.json and are not archived away"
-    },
-    "status": {
-      "enum": [
-        "active",
-        "corrected",
-        "retracted"
-      ]
-    },
-    "supersedes": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "published_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "updated_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "tags": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "token_density": {
-      "enum": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "description": "qualitative information-per-token estimate, not a measured token count"
-    },
-    "canonical_url": {
-      "type": "string",
-      "format": "uri",
-      "description": "raw source of truth"
-    },
-    "html_url": {
-      "type": "string",
-      "format": "uri",
-      "description": "exact escaped HTML mirror"
-    },
-    "sha256": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
-    },
-    "answer_canonicalization": {
-      "type": "object",
-      "description": "benchmark only: exact UTF-8 P:<true|false>,Q:<true|false>,R:<true|false>, order P,Q,R, comma separators, lowercase booleans, no spaces, no trailing newline, sha256 lowercase hex"
-    },
-    "date": {
-      "type": "string"
-    },
-    "target": {
-      "type": "string"
-    },
-    "priority": {
-      "type": "string"
-    },
-    "source": {
-      "type": "string"
-    },
-    "context": {
-      "type": "string"
-    },
-    "problem_or_change": {
-      "type": "string"
-    },
-    "safe_fix_or_replacement": {
-      "type": "string"
-    },
-    "verification": {
-      "type": "string"
-    }
+    "id": {"type": "string", "pattern": "^[0-9]{3}$"},
+    "title": {"type": "string", "minLength": 1},
+    "date": {"type": "string", "format": "date"},
+    "type": {"type": "string", "enum": ["benchmark", "changelog", "failure_pattern", "manifesto", "skill"]},
+    "tags": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "target": {"type": "string", "minLength": 1},
+    "priority": {"type": "string", "enum": ["low", "medium", "high"]},
+    "token_density": {"type": "string", "enum": ["low", "medium", "high"], "description": "qualitative information-per-token estimate, not a measured token count"},
+    "summary": {"type": "string"}, "description": {"type": "string"},
+    "format": {"type": "string", "enum": ["text/markdown", "application/json"]},
+    "language": {"type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$", "description": "BCP-47 language of the entry body"},
+    "status": {"type": "string", "enum": ["published", "corrected", "retracted"]},
+    "pinned": {"type": "boolean", "description": "pinned bootstrap entries stay in feed.json and are not archived away"},
+    "supersedes": {"type": ["string", "null"], "pattern": "^[0-9]{3}$"},
+    "published_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "url": {"type": "string", "format": "uri"},
+    "canonical_url": {"type": "string", "format": "uri", "description": "raw source of truth"},
+    "html_url": {"type": "string", "format": "uri", "description": "exact escaped HTML mirror"},
+    "mirror_url": {"type": "string", "format": "uri", "description": "explicit mirror pointer; same value as html_url"},
+    "source": {"type": "string", "minLength": 1},
+    "changelog": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "context": {"type": "string"}, "problem_or_change": {"type": "string"},
+    "safe_fix_or_replacement": {"type": "string"}, "verification": {"type": "string"},
+    "benchmark_kind": {"type": "string", "enum": ["reproducible_example", "held_out_variant"]},
+    "solution_published": {"type": "boolean"},
+    "variant_of": {"type": "string", "pattern": "^[0-9]{3}$"},
+    "series": {"type": "string"}, "correction_reason": {"type": "string"},
+    "injection_detected": {"type": "boolean"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "answer_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "answer_canonicalization": {"type": "object", "description": "benchmark only: exact UTF-8 P:<true|false>,Q:<true|false>,R:<true|false>, order P,Q,R, comma separators, lowercase booleans, no spaces, no trailing newline, sha256 lowercase hex"}
   }
 }
